@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 29 (2027 e a recomendação das IAs). iPhone HDR 1080x1920 -> SDR 30 fps. Gravado com a câmera frontal espelhada: a cópia de trabalho foi desespelhada (hflip, aprovado pelo André) para o logo da camiseta ficar legível; a cor não muda. Corte leve aprovado: silêncio do começo e do fim e pausas acima de 0,5 s (com respiro). Sem zoom.",
+ "cortes": [],
+ "versoes": {"completa": [[1.55, 64.85]]},
+ "pausa_minima": 0.5,
+ "folga": [0.2, 0.12],
+ "zoom": false
+}
