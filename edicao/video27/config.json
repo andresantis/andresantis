@@ -1,0 +1,43 @@
+{
+ "_nota": "Vídeo 27 (Reels, bastidores: novo fluxo de agendamento, 30% de reuniões sem SDR). iPhone 4K HDR -> 1080x1920 SDR 30 fps. Cortes aprovados: gancho 'Esse fim de semana, ficou trinta por cento.' (92,5-94,45) repetido no começo; silêncios acima de 0,45 s (respiro curto, ritmo de Reels); 'Onde? Cadê? Lá em cima. Ah, aqui, ó.' (40,5-47,75); 'Legal.' (52,0-52,6); palavrões 'Tá do caralho.' (83,65-84,34), 'Puta,' (94,7-95,18) e 'Do cacete.' (105,8-106,8). Sem zoom.",
+ "cortes": [
+  [
+   40.5,
+   47.75
+  ],
+  [
+   52.0,
+   52.6
+  ],
+  [
+   83.65,
+   84.34
+  ],
+  [
+   94.7,
+   95.18
+  ],
+  [
+   105.8,
+   106.8
+  ]
+ ],
+ "versoes": {
+  "completa": [
+   [
+    92.45,
+    94.55
+   ],
+   [
+    0.0,
+    111.55
+   ]
+  ]
+ },
+ "pausa_minima": 0.45,
+ "folga": [
+  0.15,
+  0.1
+ ],
+ "zoom": false
+}
