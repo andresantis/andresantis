@@ -95,7 +95,7 @@ const LinhaTempo: React.FC<{ desde: number; ate: number; ano1: number; ano2: num
 };
 
 // ---------- CTA final: logo, frase e botão "clique no link abaixo ↓" com seta e dedo ----------
-const TelaCTA: React.FC<{ desde: number }> = ({ desde }) => {
+export const TelaCTA: React.FC<{ desde: number }> = ({ desde }) => {
   const f = useCurrentFrame();
   const p = cresce(f, desde, 6);
   const toque = desde + 40;

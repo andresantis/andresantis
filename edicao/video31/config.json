@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 31 (Reels, reunião no restaurante: +40% de visibilidade). iPhone 4K HDR (rotação -90) -> 1080x1920 SDR 30 fps. Cortes aprovados: gancho 'Isso pode aumentar sua visibilidade em mais de 40%.' (16,62-19,6) repetido no começo; pausas acima de 0,5 s. CTA de 3,5 s no fim (tela de chamada, sem fala). Trecho de Globo e Unilever mantido (só na fala, sem logos). Sem zoom.",
+ "cortes": [],
+ "versoes": {"completa": [[16.62, 19.6], [0.0, 43.5]]},
+ "pausa_minima": 0.5,
+ "folga": [0.2, 0.12],
+ "zoom": false
+}
