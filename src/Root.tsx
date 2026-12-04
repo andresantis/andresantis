@@ -26,6 +26,8 @@ import { duracaoVideo21, Thumb21, Video21 } from "./video21/Video21";
 
 const IDS_REUNIOES = ["video18", "video19", "video20"];
 import { CapaCorte } from "./cortes/Capa";
+import { duracaoVideo22, Video22 } from "./video22/Video22";
+import { Capa22 } from "./video22/Capa";
 
 const IDS_CORTES = ["corte1", "corte2", "corte3", "corte4", "corte5", "corte6", "corte7", "corte8"];
 
@@ -157,6 +159,15 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ modo: "previa" as const }}
         {...FORMATO_HORIZONTAL}
       />
+      <Composition
+        id="Video22"
+        component={Video22}
+        durationInFrames={duracaoVideo22()}
+        defaultProps={{ modo: "previa" as const }}
+        {...FORMATO_VERTICAL}
+      />
+      <Composition id="Capa22" component={Capa22} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
+      <Composition id="Thumb22" component={Capa22} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
       <Composition id="Thumb21" component={Thumb21} durationInFrames={1} {...FORMATO_HORIZONTAL} width={1280} height={720} />
       <Composition id="Thumb21-HD" component={Thumb21} durationInFrames={1} {...FORMATO_HORIZONTAL} />
       <Composition id="Thumb13" component={Capa13} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />

@@ -62,3 +62,12 @@ Como você fala de **"3 erros"**, entra a **lista numerada da B** para dar um pl
 - **Fundo:** um quadro seu (cor intocada), com degradê escuro embaixo.
 - **Frase:** "O CHATGPT NÃO CITA **SUA EMPRESA?**" (final em verde) + selo "• 3 ERROS".
 - **Logo Promptado** pequeno embaixo. Capa 1080×1920 e thumbnail 1080×1350, em PNG e JPG.
+
+---
+
+## O que mudou na montagem (etapa 3)
+
+- **Palavras grandes:** você grava muito perto da câmera e a cabeça cobria quase toda a palavra. **"estrutura"** e **"site"** ficam atrás da cabeça; **"existe"** e **"IA"** vão **na frente, sobre o peito, em branco**.
+- **Recapitulação 1/2/3 no fim dos erros:** sobrava só 0,3 s, rápido demais para ler. No lugar, o **placar** mostra "✓ erro 1 · ✓ erro 2 · ✓ erro 3" durante o "resposta resumida".
+- **Capa:** quadro dos 48 s (você centralizado, céu limpo); o título vai no céu, em letras escuras, e "sua empresa?" numa caixa verde.
+- **Volume:** ajustado para −13 LUFS (padrão do estilo).
