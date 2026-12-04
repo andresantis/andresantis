@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 22 (iPhone HDR 1080x1920 -> SDR 30 fps), andando na rua, céu atrás. Estilo A: corte seco tirando todas as pausas acima de 0,3 s. Zoom alternado nos cortes.",
+ "cortes": [],
+ "versoes": {"completa": [[0.25, 87.75]]},
+ "pausa_minima": 0.3,
+ "folga": [0.08, 0.05],
+ "zoom": true
+}
