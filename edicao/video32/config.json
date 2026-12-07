@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 32 (Reels, storytelling: os casamentos e escolher bem quem está ao seu lado). iPhone HDR 1080x1920 -> SDR 30 fps. Corte leve aprovado: pausas acima de 0,6 s (com respiro) e os 'E...' soltos (54,26-54,7 e 90,5-90,98). Imagens de apoio: filme do casamento do André e vídeo do casamento do Coringa e da Tainá, sem o som deles. Estilo clean, só branco. Sem zoom.",
+ "cortes": [[54.2, 54.75], [90.45, 90.98]],
+ "versoes": {"completa": [[0.5, 125.0]]},
+ "pausa_minima": 0.6,
+ "folga": [0.22, 0.14],
+ "zoom": false
+}

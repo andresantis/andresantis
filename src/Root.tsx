@@ -37,6 +37,8 @@ import { duracaoVideo30, Video30 } from "./video30/Video30";
 import { Capa30 } from "./video30/Capa";
 import { duracaoVideo31, Video31 } from "./video31/Video31";
 import { Capa31 } from "./video31/Capa";
+import { duracaoVideo32, Video32 } from "./video32/Video32";
+import { Capa32 } from "./video32/Capa";
 import { duracaoReuniao, Reuniao } from "./reunioes/Reuniao";
 import { CapaReuniao } from "./reunioes/Capa";
 import { duracaoVideo21, Thumb21, Video21 } from "./video21/Video21";
@@ -235,6 +237,15 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="Capa31" component={Capa31} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb31" component={Capa31} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
+      <Composition
+        id="Video32"
+        component={Video32}
+        durationInFrames={duracaoVideo32()}
+        defaultProps={{ modo: "previa" as const }}
+        {...FORMATO_VERTICAL}
+      />
+      <Composition id="Capa32" component={Capa32} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
+      <Composition id="Thumb32" component={Capa32} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
       {IDS_REUNIOES.map((id) => (
         <Composition key={id} id={`Video${id.slice(5)}`} component={Reuniao} durationInFrames={duracaoReuniao(id)}
           defaultProps={{ id, modo: "previa" as const }} {...FORMATO_VERTICAL} />
