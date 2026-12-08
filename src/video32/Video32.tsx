@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { FONTE } from "../marca";
 import { Camera, FonteVideo, QuadrosGlitch } from "../video1/Camera";
 import { criaAncora, FPS, Palavra } from "../video1/tempo";
@@ -74,6 +74,27 @@ const Apoio: React.FC<{ de: number; ate: number; src: string; largura?: boolean 
   );
 };
 
+
+// ---------- Foto da época de CLT: como uma foto impressa (borda branca), sobre o próprio fundo desfocado ----------
+const FotoCLT: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
+  const f = useCurrentFrame();
+  if (f < de - 1 || f >= ate) return null;
+  const o = Math.min(interpolate(f, [de, de + DISSOLVE], [0, 1], { extrapolateRight: "clamp" }),
+    interpolate(f, [ate - DISSOLVE, ate], [1, 0], { extrapolateLeft: "clamp" }));
+  const entra = interpolate(f, [de, de + 14], [0, 1], { extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 });
+  const z = interpolate(f, [de, ate], [1, 1.05]);
+  const src = staticFile("video32/foto-clt.jpg");
+  return (
+    <AbsoluteFill style={{ opacity: o, background: "#000", overflow: "hidden" }}>
+      <Img src={src} style={{ position: "absolute", left: -60, top: -110, width: 1200, height: 2134, filter: "blur(36px) brightness(0.45)" }} />
+      <div style={{ position: "absolute", left: 540 - 300, top: 130, width: 600, padding: "16px 16px 60px", background: "#FFFFFF", borderRadius: 6,
+        boxShadow: "0 30px 70px rgba(0,0,0,0.55)", transform: `translateY(${(1 - entra) * 60}px) rotate(${-3 + 1.5 * entra}deg) scale(${z})` }}>
+        <Img src={src} style={{ display: "block", width: 568, height: 1010, objectFit: "cover" }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const f = useCurrentFrame();
   const palavras = legendas as Palavra[];
@@ -103,6 +124,7 @@ export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
           <QuadrosGlitch trechos={trechos} glitch={[]} />
         )}
         {apoios.map(([de, ate, src, larg]) => <Apoio key={src + de} de={de} ate={ate} src={src} largura={larg} />)}
+        <FotoCLT de={a("quando", 1, -0.1)} ate={a("sentia", 1, -0.3)} />
         <Legenda bl={bl} />
         {preto > 0 ? <AbsoluteFill style={{ background: "#000", opacity: preto }} /> : null}
       </AbsoluteFill>
