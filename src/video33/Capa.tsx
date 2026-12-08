@@ -1,7 +1,7 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { LogoPromptado } from "../LogoPromptado";
 import { CORES, FONTE } from "../marca";
-export const FRASE_VIDEO33: [string, boolean?][] = [["Repetir palavra-chave "], ["não coloca sua empresa na ", true], ["IA", true]];
+export const FRASE_VIDEO33: [string, boolean?][] = [["Repetir palavra\u2011chave "], ["não coloca sua empresa na ", true], ["IA", true]];
 
 // Capa do Reels (1080×1920) e thumbnail (1080×1350) do vídeo 33. O fundo é um quadro do próprio vídeo, sem mudança de cor.
 const E = CORES.dark;
