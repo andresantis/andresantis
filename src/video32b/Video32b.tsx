@@ -114,14 +114,14 @@ export const Video32b: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const bl = blocos(palavras, fim);
   // Marcações do André (quadros exatos das telas pretas):
   //  120–283 casamento Coringa e Tainá · 283–460 casamento André e Mariely · 736–1031 foto de CLT
-  //  1517–1704 casamento André e Mariely · 2088–2295 Coringa e Tainá (dia a dia; por enquanto, os votos do casamento)
+  //  1517–1704 casamento André e Mariely · 2088–2295 só você falando (o trecho vem da gravação original, sincronizado pelo áudio)
   const clipes: [number, number, string, number?, boolean?][] = [
     [120, 172, "co1", 0, true], // o beijo dos dois (antes de escurecer)
     [172, 283, "co2", 0, true], // os votos
     [283, 374, "c3"], // a Má lendo os votos para o André
     [374, 460, "c2"], // os dois no altar
     [1517, 1704, "c4b"], // de mãos dadas no gramado
-    [2088, 2295, "co2", 100, true], // Coringa e Tainá
+    [2088, 2295, "eu5"], // você falando (trecho da gravação original no lugar da marcação; pedido do André)
   ];
   return (
     <FonteVideo.Provider value={FONTE_VIDEO}>
