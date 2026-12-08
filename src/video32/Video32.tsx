@@ -83,15 +83,15 @@ export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   // [de, até, clipe, horizontal?] — cada clipe tem a duração do arquivo em broll32/
   const apoios: [number, number, string, boolean?][] = [
     [a("casamento"), a("casamento") + 66, "co1", true], // Coringa e Tainá (beijo)
-    [a("casamos", 1, -0.6), a("casamos", 1, -0.6) + 88, "c3"], // a Má nos votos
-    [a("má", 2, -0.4), a("má", 2, -0.4) + 90, "c2"], // a Má sorrindo
+    [a("casamos", 1, -0.6), a("casamos", 1, -0.6) + 88, "c3"], // a Má lendo os votos para o André
+    [a("má", 2, -0.4), a("má", 2, -0.4) + 92, "c2"], // os dois no altar
     [a("mão", 1, -0.3), a("mão", 1, -0.3) + 150, "c4"], // de mãos dadas
     [a("cima", 1, -0.2), a("cima", 1, -0.2) + 110, "c5"], // os seus votos
     [a("acontecer", 1, -0.2), a("victor", 1, -0.4), "c6"], // chuva de pétalas
     [a("victor", 1, -0.4), a("evolução", 1, 1.2), "co2", true], // Coringa e Tainá (votos)
     [a("futuro", 1, -0.3), a("escolha", 1, -0.2), "c7"], // a dança (P&B)
     [a("escolha", 1, -0.2), a("escolha", 1, -0.2) + 96, "c8"], // o abraço no altar
-    [a("escolha", 1, -0.2) + 88, fim, "c1"], // vocês dois ao pôr do sol
+    [a("escolha", 1, -0.2) + 88, fim, "c1"], // o beijo ao pôr do sol (câmera lenta)
   ];
   const preto = interpolate(f, [fim - 4, fim + FIM_PRETO - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
