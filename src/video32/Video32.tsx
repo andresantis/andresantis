@@ -1,5 +1,6 @@
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { FONTE } from "../marca";
+import { LogoPromptado } from "../LogoPromptado";
 import { Camera, FonteVideo, QuadrosGlitch } from "../video1/Camera";
 import { criaAncora, FPS, Palavra } from "../video1/tempo";
 import { Modo } from "../video1/Video1";
@@ -95,6 +96,22 @@ const FotoCLT: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
   );
 };
 
+// ---------- Logo da Promptado (branco, discreto) quando você fala da Promptado ----------
+const Logo: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
+  const f = useCurrentFrame();
+  if (f < de || f >= ate) return null;
+  const o = Math.min(interpolate(f, [de, de + 8], [0, 1], { extrapolateRight: "clamp" }), interpolate(f, [ate - 8, ate], [1, 0], { extrapolateLeft: "clamp" }));
+  const s = interpolate(f, [de, de + 10], [0.9, 1], { extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 });
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 430, display: "flex", justifyContent: "center", opacity: o, transform: `scale(${s})` }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 18, fontFamily: FONTE, fontSize: 84, fontWeight: 700, letterSpacing: "-0.04em", color: "#FFFFFF",
+        textShadow: "0 4px 20px rgba(0,0,0,0.5)", filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.45))" }}>
+        <LogoPromptado tamanho={96} cor="#FFFFFF" /> Promptado
+      </span>
+    </div>
+  );
+};
+
 export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const f = useCurrentFrame();
   const palavras = legendas as Palavra[];
@@ -110,9 +127,7 @@ export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
     [a("cima", 1, -0.2), a("cima", 1, -0.2) + 110, "c5"], // os seus votos
     [a("acontecer", 1, -0.2), a("victor", 1, -0.4), "c6"], // chuva de pétalas
     [a("victor", 1, -0.4), a("evolução", 1, 1.2), "co2", true], // Coringa e Tainá (votos)
-    [a("futuro", 1, -0.3), a("escolha", 1, -0.2), "c7"], // a dança (P&B)
-    [a("escolha", 1, -0.2), a("escolha", 1, -0.2) + 96, "c8"], // o abraço no altar
-    [a("escolha", 1, -0.2) + 88, fim, "c1"], // o beijo ao pôr do sol (câmera lenta)
+    [fim - 84, fim, "c1"], // só o beijo ao pôr do sol (câmera lenta), na última frase
   ];
   const preto = interpolate(f, [fim - 4, fim + FIM_PRETO - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
@@ -124,6 +139,7 @@ export const Video32: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
           <QuadrosGlitch trechos={trechos} glitch={[]} />
         )}
         {apoios.map(([de, ate, src, larg]) => <Apoio key={src + de} de={de} ate={ate} src={src} largura={larg} />)}
+        <Logo de={a("promptado", 1, -0.2)} ate={a("promptado", 2, 1.6)} />
         <FotoCLT de={a("quando", 1, -0.1)} ate={a("sentia", 1, -0.3)} />
         <Legenda bl={bl} />
         {preto > 0 ? <AbsoluteFill style={{ background: "#000", opacity: preto }} /> : null}
