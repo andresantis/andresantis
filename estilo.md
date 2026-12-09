@@ -187,11 +187,13 @@ Elas aparecem de duas formas.
 
 ## 6. Quando usar cada estilo
 
-Existem três estilos de referência (todos adaptados à marca Promptado: Geist, verde `#22C55E`, texto preto sobre o verde):
+Existem cinco estilos de referência (todos adaptados à marca Promptado: Geist, verde `#22C55E`, texto preto sobre o verde):
 
 - **A. Interface** (este arquivo, referência @lukachoi_): legenda pequena no topo, palavra grande atrás da cabeça, ilustrações com cara de app, cortes secos a cada ~1,7 s.
 - **B. Bastidores** (`estilo-referencias-2-e-3.md`, Ref 2): 1 palavra por vez no meio da tela, em caixa alta (Geist Bold, letras apertadas), com a palavra-chave em verde; listas numeradas que se montam em tela cheia; transição com desfoque e clarão; corte a cada ~2,4 s.
 - **C. Demonstração** (`estilo-referencias-2-e-3.md`, Ref 3): legenda karaokê embaixo (~72% da altura), 2–3 palavras, branca com contorno, palavra falada em verde; etiqueta de título em pílula no topo ("NOVIDADE · …") e pílulas de status; poucos cortes, a tela e a câmera em movimento carregam o vídeo.
+- **D. Jornada** (`estilo-referencias-6-e-7.md`, Ref 6): storytelling em "caderno": fundo de papel quadriculado claro com vinheta, fotos e prints entrando como polaroids empilhadas, anotações à mão em verde (setas, círculos), desenhos de traço fino que se desenham sozinhos, datas em placar de aeroporto; legenda pequena de 1 palavra, minúscula; corte a cada ~1 s.
+- **E. Prova na tela** (`estilo-referencias-6-e-7.md`, Ref 7): o André falando para a câmera com janelas de vidro fosco no topo (prints e gravações da plataforma), contadores, notificações empilhando e pílula verde no CTA; legenda em 2 linhas à esquerda (~65% da altura), palavra-chave em serifada itálica verde; close no rosto para fechar.
 
 ### Como escolher
 
@@ -204,8 +206,10 @@ Existem três estilos de referência (todos adaptados à marca Promptado: Geist,
 | Teste ou demonstração de ferramenta, tela de celular ou computador, novidade de IA ("olha o que essa IA faz") | **C. Demonstração** | A tela gravada é o conteúdo: a legenda vai embaixo para não cobrir a tela, e as pílulas dão contexto ("NOVIDADE", "✓ funcionou"). |
 | Lifestyle, viagem, carro, rotina fora do escritório | **C. Demonstração** (sem pílulas de status) | Legenda embaixo deixa a imagem respirar; poucos cortes combinam com cenas bonitas. |
 | Notícia rápida do mercado de IA | **C** com a etiqueta "NOVIDADE" | A pílula no topo diz o tema em 1 segundo. |
+| História pessoal ou de cliente, jornada, "como tudo começou", com fotos e vídeos de arquivo | **D. Jornada** | As fotos viram memórias na mesa e a escrita à mão guia a história; precisa de material de arquivo. |
+| André falando para a câmera sobre a Promptado, com prints/gravação da plataforma ou números | **E. Prova na tela** | A prova aparece no topo sem cobrir o rosto e a palavra-chave em itálico verde dá ritmo; trechos de história podem usar peças da D (papel quadriculado, círculo à mão). |
 
-### Regras que valem para os três
+### Regras que valem para todos
 - Cor do vídeo sempre intocada; formato 1080×1920; nada importante fora da área segura (x 60–900, y 250–1470).
 - **Textos centralizados na tela** (x = 540), menores se preciso para não entrar na faixa da direita (pedido do André no vídeo 3).
 - Só números que o André fala ou que estão nas imagens que ele manda.
