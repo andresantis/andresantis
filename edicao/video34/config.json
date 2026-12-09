@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 34 (Reels): mesmo texto do vídeo 33, com final 'Clica no botão aqui abaixo'. iPhone HDR 1080x1920 -> SDR 30 fps. Corte leve: pausas acima de 0,6 s (com respiro) e o 'E identificar.' repetido (55,63-55,95; conferido no som). Mesmo padrão do 33 (estilo A + demonstração da plataforma). Sem zoom.",
+ "cortes": [[55.63, 55.95]],
+ "versoes": {"completa": [[0.0, 126.25]]},
+ "pausa_minima": 0.6,
+ "folga": [0.2, 0.12],
+ "zoom": false
+}
