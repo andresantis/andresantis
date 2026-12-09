@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 35 (Reels; mesma gravação dos vídeos 35/36, mesmo texto do 33/34 com gancho novo). iPhone HDR 1080x1920 -> SDR 30 fps. Cortes aprovados (bem dinâmico): pausas a partir de 0,3 s com respiro mínimo; vícios: 'realmente' (3x), 'elas' em 'As IAs, elas', 'tá? É a publicação.'. Sem zoom.",
+ "cortes": [[44.32, 44.52], [59.9, 60.26], [71.2, 71.47], [96.18, 97.2], [101.26, 101.85]],
+ "versoes": {"completa": [[0.0, 122.45]]},
+ "pausa_minima": 0.3,
+ "folga": [0.1, 0.06],
+ "zoom": false
+}
