@@ -116,7 +116,7 @@ export const montaGrupos = (palavras: Palavra[], total: number): Grupo[] => {
 };
 
 const contorno: React.CSSProperties = { WebkitTextStroke: "9px rgba(12,12,14,0.92)", paintOrder: "stroke fill", textShadow: "0 6px 22px rgba(0,0,0,0.45)" };
-export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondida?: boolean; y?: number }> = ({ grupos, chaves, escondida, y = 1325 }) => {
+export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondida?: boolean; y?: number }> = ({ grupos, chaves, escondida, y = 1370 }) => {
   const f = useCurrentFrame();
   if (escondida) return null;
   const g = grupos.find((x) => f >= x.de && f < x.ate);
@@ -129,7 +129,7 @@ export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondid
     const p = f >= q - 1 ? spring({ frame: f - q + 1, fps: FPS, config: { damping: 14, stiffness: 220 } }) : 0;
     const texto = w.replace(/[.,!]$/, "");
     return (
-      <span key={q + w} style={{ display: "inline-block", marginRight: "0.24em", opacity: p > 0 ? 1 : 0, transform: `scale(${0.75 + 0.25 * p})`, transformOrigin: "0% 80%",
+      <span key={q + w} style={{ display: "inline-block", margin: "0 0.12em", opacity: p > 0 ? 1 : 0, transform: `scale(${0.75 + 0.25 * p})`, transformOrigin: "50% 80%",
         ...(chave ? { fontFamily: SERIFA, fontStyle: "italic", fontWeight: 400, color: VERDE, fontSize: tamanho * 1.22, letterSpacing: "-0.01em", WebkitTextStroke: "3.5px rgba(12,12,14,0.95)" }
           : { fontWeight: peso, color: "#FFFFFF", fontSize: tamanho, letterSpacing: "-0.035em" }), ...contorno, ...(chave ? { WebkitTextStroke: "3.5px rgba(12,12,14,0.95)" } : {}) }}>{texto}</span>
     );
@@ -137,7 +137,7 @@ export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondid
   const letrasG = grande[1].length;
   const tam = Math.min(100, Math.round(600 / (letrasG * 0.56)));
   return (
-    <div style={{ ...base, left: 70, top: y, width: 860, lineHeight: 1.0 }}>
+    <div style={{ ...base, left: 0, top: y, width: 1080, textAlign: "center", lineHeight: 1.0 }}>
       <div style={{ height: 58, whiteSpace: "nowrap" }}>{cima.map((x) => palavra(x, 46, 750))}</div>
       <div style={{ whiteSpace: "nowrap" }}>{palavra(grande, tam, 850)}</div>
     </div>
@@ -149,7 +149,7 @@ export const LegendaD: React.FC<{ palavras: Palavra[] }> = ({ palavras }) => {
   const f = useCurrentFrame();
   let atual = "";
   for (const [t, w] of palavras) if (f >= Math.round(t * FPS) - 1) atual = w; else break;
-  return <div style={{ ...base, left: 0, width: 660, top: 1478, textAlign: "center", fontSize: 46, fontWeight: 500, color: L.texto, letterSpacing: "-0.02em" }}>
+  return <div style={{ ...base, left: 0, right: 0, top: 1478, textAlign: "center", fontSize: 46, fontWeight: 500, color: L.texto, letterSpacing: "-0.02em" }}>
     {atual.replace(/[.,!?]$/, "").toLowerCase()}</div>;
 };
 
@@ -244,7 +244,7 @@ export const Polaroid: React.FC<{ de: number; x: number; y: number; rot?: number
   return (
     <div style={{ position: "absolute", left: x, top: y, padding: "16px 16px 54px", background: "#FFFFFF", borderRadius: 8, boxShadow: "0 24px 50px rgba(0,0,0,0.35)",
       transform: `translateY(${(1 - p) * 300}px) rotate(${rot + (1 - p) * 12}deg)` }}>
-      <div style={{ position: "relative", width: 300, height: 380, overflow: "hidden", background: "#000" }}>{children}</div>
+      <div style={{ position: "relative", width: 240, height: 300, overflow: "hidden", background: "#000" }}>{children}</div>
     </div>
   );
 };

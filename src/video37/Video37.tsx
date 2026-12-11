@@ -180,12 +180,12 @@ const TelaSEO: React.FC<{ a: ReturnType<typeof criaAncora>; palavras: Palavra[];
       <Mao texto="e os clientes" de={a("imaginava")} x={100} y={1190} tamanho={70} rot={-3} />
       <Mao texto="vão achar ele?" de={a("imaginava", 1, 0.5)} x={110} y={1270} tamanho={70} rot={-3} />
       <Traco d="M40 100 C 20 60, 40 20, 90 8 M 62 4 L 92 8 L 76 34" de={a("imaginava", 1, 1.0)} x={180} y={1080} w={120} h={110} largura={6} />
-      <Polaroid de={de + 6} x={640} y={1180} rot={6}>
-        <div style={{ position: "absolute", left: -165, top: -285, width: 1080, height: 1920, transform: "scale(0.5)", transformOrigin: "0 0" }}>
+      <Polaroid de={de + 6} x={700} y={1100} rot={6}>
+        <div style={{ position: "absolute", left: -132, top: -230, width: 1080, height: 1920, transform: "scale(0.4)", transformOrigin: "0 0" }}>
           <Camera trechos={trechos} volume={0} glitch={[]} palavraAtiva={() => false} palavra={null} />
         </div>
       </Polaroid>
-      <Mao texto="eu" de={de + 14} x={560} y={1250} tamanho={70} rot={-8} dur={6} />
+      <Mao texto="eu" de={de + 14} x={610} y={1160} tamanho={70} rot={-8} dur={6} />
       <LegendaD palavras={palavras} />
     </Papel>
   );
