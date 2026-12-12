@@ -120,7 +120,7 @@ export const BotaoPreco: React.FC<{ desde: number; trava: number; y: number; ate
 };
 
 // ---------- Painel de monitoramento: "sua marca" e as IAs acendendo uma a uma ----------
-const LOGOS_IAS = {
+export const LOGOS_IAS = {
   chatgpt: <LogoChatGPT tamanho={56} />,
   gemini: <svg viewBox="0 0 24 24" width={56} height={56}><path d={siGooglegemini.path} fill={`#${siGooglegemini.hex}`} /></svg>,
   claude: <svg viewBox="0 0 24 24" width={56} height={56}><path d={siClaude.path} fill={`#${siClaude.hex}`} /></svg>,

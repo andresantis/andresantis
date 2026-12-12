@@ -1,0 +1,8 @@
+{
+ "_nota": "Vídeo 38 (Reels, estilo B + placar da D). Já veio montado pelo André, com legenda gravada na imagem (mantida). 1080x1920 SDR 29,97 -> 30 fps. Cortes aprovados: silêncio do começo e pausas a partir de 0,25 s. CTA 'clique no link abaixo' no fim (sem fala).",
+ "cortes": [],
+ "versoes": {"completa": [[0.0, 41.3]]},
+ "pausa_minima": 0.25,
+ "folga": [0.1, 0.06],
+ "zoom": false
+}
