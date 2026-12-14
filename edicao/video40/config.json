@@ -1,0 +1,15 @@
+{
+ "_nota": "Vídeo 40 (Reels, estilo Promptado). iPhone SDR 60 fps -> 30 fps. Pausas medidas por volume (< -31 dB por 0,2 s; a loja é barulhenta). Corta o 'eu' arrastado, a frase 'E o que eu tenho pra fazer de observação?' e encurta a pesquisa (26,6-42,9 s) para 9 s, coberta pela gravação limpa do ChatGPT acelerada. Zooms de corte (1,15x) nas frases fortes.",
+ "cortes": [[5.5, 6.02], [47.55, 48.85], [35.62, 42.88], [51.42, 55.02], [6.0, 6.0], [8.3, 8.3], [24.15, 24.15], [49.85, 49.85], [64.15, 64.15], [68.65, 68.65], [70.7, 70.7]],
+ "versoes": {"completa": [[0, 77.0]]},
+ "pausa_minima": 0.2,
+ "folga": [0.1, 0.06],
+ "zoom": false,
+ "zooms": [
+  {"de": 6.0, "ate": 8.3, "escala": 1.15, "origem": [540, 820]},
+  {"de": 24.1, "ate": 26.9, "escala": 1.15, "origem": [540, 850]},
+  {"de": 49.85, "ate": 51.5, "escala": 1.15, "origem": [540, 950]},
+  {"de": 64.15, "ate": 68.65, "escala": 1.15, "origem": [540, 950]},
+  {"de": 70.7, "ate": 77.0, "escala": 1.15, "origem": [540, 950]}
+ ]
+}

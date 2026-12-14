@@ -187,6 +187,22 @@ Elas aparecem de duas formas.
 
 ## 6. Quando usar cada estilo
 
+### ⭐ Estilo padrão: "Promptado" (unificado no vídeo 40, pedido do André)
+
+Junta o melhor de A, C, D e E num estilo só: **dinâmico, interativo e atraente, sem cara de IA**. O movimento vem das imagens reais (cortes, zoom, gravação de tela), não de adesivos.
+
+- **Legenda (da E):** 2 linhas centralizadas (x = 540) logo abaixo do queixo; palavra-chave em serifada itálica (verde; branca se a roupa for verde).
+- **Ritmo (da A):** cortes secos sem pausas e vícios; **zoom de corte** (~12%) nas frases fortes, alternando com o plano normal.
+- **Prova (da C):** gravação de tela em tela cheia, acelerada, quando ele testa ou mostra algo.
+- **Anotação à mão (da D):** círculo, seta ou frase curta em verde (Caveat) sobre a prova; no máximo 1–2 por vídeo.
+- **Marca e CTA (da E):** logo da Promptado quando ele fala a marca; CTA interativo no fim.
+- **Gancho:** título curto no topo nos primeiros ~2,5 s.
+- **Som:** whoosh na troca de cena, clique ao digitar, musiquinha no CTA (discreto).
+- **Não usar:** pílulas com emoji, notificações empilhadas, placar giratório, palavras gigantes repetindo a fala. No máximo 1 elemento gráfico por vez.
+
+Os estilos A–E abaixo ficam como referência de peças; o padrão é o "Promptado". Usar B só em bastidores/eventos com várias pessoas, e D quando houver fotos de arquivo.
+
+
 Existem cinco estilos de referência (todos adaptados à marca Promptado: Geist, verde `#22C55E`, texto preto sobre o verde):
 
 - **A. Interface** (este arquivo, referência @lukachoi_): legenda pequena no topo, palavra grande atrás da cabeça, ilustrações com cara de app, cortes secos a cada ~1,7 s.
