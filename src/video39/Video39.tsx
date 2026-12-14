@@ -3,7 +3,7 @@ import { CORES, FONTE } from "../marca";
 import { Camera, FonteVideo } from "../video1/Camera";
 import { criaAncora, Palavra } from "../video1/tempo";
 import { Modo } from "../video1/Video1";
-import { Emoji, Janela, LegendaE, montaGrupos, Notificacoes, Pilula, Placar, SERIFA, VERDE, VERDE_ESCURO, vida } from "../video37/componentes";
+import { Janela, LegendaE, montaGrupos, SERIFA, VERDE, VERDE_ESCURO, vida } from "../video37/componentes";
 import legendas from "./legendas-completa.json";
 import linha from "./linha-completa.json";
 
@@ -60,18 +60,6 @@ const Calendario: React.FC<{ de: number; ate: number; meses: Mes[]; titulo: stri
 };
 
 // ---------- "3 meses de baixa" ----------
-const TresMeses: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
-  const f = useCurrentFrame();
-  if (f < de || f >= ate) return null;
-  const p = vida(f, de, ate);
-  return (
-    <div style={{ position: "absolute", left: 0, width: 1080, top: Y + 340, textAlign: "center", opacity: Math.min(1, p * 1.5), transform: `scale(${0.8 + 0.2 * p})` }}>
-      <span style={{ fontFamily: FONTE, fontSize: 120, fontWeight: 900, color: "#fff", letterSpacing: "-0.05em", WebkitTextStroke: "10px rgba(12,12,14,0.9)", paintOrder: "stroke fill" }}>3 meses </span>
-      <span style={{ fontFamily: SERIFA, fontStyle: "italic", fontSize: 130, color: VERDE, WebkitTextStroke: "5px rgba(12,12,14,0.9)", paintOrder: "stroke fill" }}>de baixa</span>
-    </div>
-  );
-};
-
 // ---------- CTA: pergunta para comentar ----------
 const Pergunta: React.FC<{ de: number; ate: number; comenta: number }> = ({ de, ate, comenta }) => {
   const f = useCurrentFrame();
@@ -96,7 +84,6 @@ export const Video39: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const a = criaAncora(palavras);
   const fim = linha.duracaoQuadros + SEGURA_NO_FIM;
   const close = inicioDoClose();
-  const marco = a("carnaval", 4, -0.1);
   const tres = a("3", 1, -0.1);
   const entao = a("então", 1, -0.1);
   const meses = (risca: boolean): Mes[] => [
@@ -106,7 +93,6 @@ export const Video39: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
     { nome: "MAR", emoji: "🚀", rotulo: risca ? "agora sim" : "", acende: risca ? tres + 24 : 99999 },
   ];
   const grupos = montaGrupos(palavras, linha.duracaoQuadros);
-  const festa = <span style={{ fontSize: 30 }}>🎉</span>;
   return (
     <FonteVideo.Provider value={FONTE_VIDEO}>
       <AbsoluteFill style={{ backgroundColor: modo === "previa" ? "#000" : undefined }}>
@@ -117,23 +103,11 @@ export const Video39: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
         ) : null}
 
         {/* o calendário do Brasil */}
-        <Calendario de={a("brasil", 1, -0.1)} ate={marco} meses={meses(false)} titulo="calendário · 🇧🇷 Brasil" />
-        <Pilula texto="😴 ninguém trabalhando" de={a("ninguém")} ate={a("janeiro", 1, -0.1)} x={130} y={Y + 340} rot={-3} />
-        <Pilula texto="📅 volta só dia 8" de={a("8", 2, -0.2)} ate={a("fevereiro", 1, -0.1)} x={330} y={Y + 340} rot={2} />
-        <Notificacoes ate={a("todo", 2, -0.1)} x={130} y={Y + 340} w={780} icone={festa} itens={[
-          ["só pensando no carnaval", "bloco de sábado 🥁", a("pensando", 1, -0.1)],
-          ["ainda no carnaval", "esquenta de domingo 🎊", a("pensando", 2, -0.1)],
-        ]} />
-        <Pilula texto="🐢 ritmo reduzido" de={a("reduzida", 1, -0.3)} ate={marco} x={320} y={Y + 340} rot={-2} />
-        <Emoji e="🤯" de={a("pensar", 1, -0.2)} ate={marco} x={840} y={Y + 310} />
-        {/* você tá em março */}
-        {f >= marco && f < tres ? <Placar texto="MARÇO" de={marco} x={281} y={Y + 60} tamanho={120} /> : null}
+        <Calendario de={a("brasil", 1, -0.1)} ate={tres} meses={meses(false)} titulo="calendário · 🇧🇷 Brasil" />
         {/* 3 meses de baixa */}
         <Calendario de={tres} ate={entao} meses={meses(true)} titulo="3 meses de baixa" />
-        <TresMeses de={a("baixa", 1, -0.2)} ate={entao} />
         {/* CTA (com close no rosto) */}
         <Pergunta de={entao} ate={fim} comenta={a("baixa", 2)} />
-        <Pilula texto="comenta aqui 👇" de={a("baixa", 2, -0.2)} ate={fim} x={340} y={Y + 300} rot={-2} tamanho={46} />
 
         <LegendaE grupos={grupos} chaves={CHAVES} y={1440} corChave="#FFFFFF" />
 

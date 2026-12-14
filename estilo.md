@@ -213,4 +213,5 @@ Existem cinco estilos de referência (todos adaptados à marca Promptado: Geist,
 - Cor do vídeo sempre intocada; formato 1080×1920; nada importante fora da área segura (x 60–900, y 250–1470).
 - **Textos centralizados na tela** (x = 540), menores se preciso para não entrar na faixa da direita (pedido do André no vídeo 3).
 - Só números que o André fala ou que estão nas imagens que ele manda.
+- **Menos é mais (pedido do André no vídeo 39):** pouca interação na tela, sem cara de "editado por IA". No máximo 1 elemento por vez e poucos no vídeo todo (ex.: 1 janela que acompanha a fala + o CTA). Evitar empilhar pílulas, notificações, emojis, letreiros e textos grandes repetindo o que ele já diz.
 - Na dúvida entre dois estilos, propor um no plano e citar o outro como alternativa.
