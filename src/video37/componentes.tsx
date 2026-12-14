@@ -116,7 +116,7 @@ export const montaGrupos = (palavras: Palavra[], total: number): Grupo[] => {
 };
 
 const contorno: React.CSSProperties = { WebkitTextStroke: "9px rgba(12,12,14,0.92)", paintOrder: "stroke fill", textShadow: "0 6px 22px rgba(0,0,0,0.45)" };
-export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondida?: boolean; y?: number }> = ({ grupos, chaves, escondida, y = 1370 }) => {
+export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondida?: boolean; y?: number; corChave?: string }> = ({ grupos, chaves, escondida, y = 1370, corChave = VERDE }) => {
   const f = useCurrentFrame();
   if (escondida) return null;
   const g = grupos.find((x) => f >= x.de && f < x.ate);
@@ -130,7 +130,7 @@ export const LegendaE: React.FC<{ grupos: Grupo[]; chaves: Set<string>; escondid
     const texto = w.replace(/[.,!]$/, "");
     return (
       <span key={q + w} style={{ display: "inline-block", margin: "0 0.12em", opacity: p > 0 ? 1 : 0, transform: `scale(${0.75 + 0.25 * p})`, transformOrigin: "50% 80%",
-        ...(chave ? { fontFamily: SERIFA, fontStyle: "italic", fontWeight: 400, color: VERDE, fontSize: tamanho * 1.22, letterSpacing: "-0.01em", WebkitTextStroke: "3.5px rgba(12,12,14,0.95)" }
+        ...(chave ? { fontFamily: SERIFA, fontStyle: "italic", fontWeight: 400, color: corChave, fontSize: tamanho * 1.22, letterSpacing: "-0.01em", WebkitTextStroke: "3.5px rgba(12,12,14,0.95)" }
           : { fontWeight: peso, color: "#FFFFFF", fontSize: tamanho, letterSpacing: "-0.035em" }), ...contorno, ...(chave ? { WebkitTextStroke: "3.5px rgba(12,12,14,0.95)" } : {}) }}>{texto}</span>
     );
   };

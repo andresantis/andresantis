@@ -1,0 +1,47 @@
+{
+ "_nota": "Vídeo 39 (Reels, estilo E + placar da D). iPhone 4K HDR -> 1080x1920 SDR 30 fps. Cortes aprovados (bem dinâmico): pausas a partir de 0,25 s; vícios testados com o transcritor: 'né, meu', 'um exemplo, que eu te falei, agora', 'isso é', '3 meses, que... De baixa.' (repetição); termina em '3 meses ali de baixa' (sai 'tá ligado?', junho/julho, final enrolado e 'Exato'). Close no rosto (1,3x) a partir do 'Então no Brasil…' (divisão do trecho em 43,22 s).",
+ "cortes": [
+  [
+   1.3,
+   1.87
+  ],
+  [
+   4.25,
+   6.1
+  ],
+  [
+   36.94,
+   37.36
+  ],
+  [
+   38.4,
+   41.8
+  ],
+  [
+   43.22,
+   43.22
+  ]
+ ],
+ "versoes": {
+  "completa": [
+   [
+    0.0,
+    52.3
+   ]
+  ]
+ },
+ "pausa_minima": 0.25,
+ "folga": [
+  0.1,
+  0.06
+ ],
+ "zoom": false,
+ "close": {
+  "desde_quadro_original": 1290,
+  "escala": 1.3,
+  "origem": [
+   560,
+   1000
+  ]
+ }
+}
