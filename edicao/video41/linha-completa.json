@@ -2,6 +2,10 @@
  "fps": 30,
  "trechos": [
   [
+   1335,
+   1395
+  ],
+  [
    24,
    129
   ],
@@ -62,5 +66,5 @@
    1702
   ]
  ],
- "duracaoQuadros": 1402
+ "duracaoQuadros": 1462
 }

@@ -5,8 +5,8 @@ import { CORES, FONTE } from "../marca";
 import { Camera, FonteVideo } from "../video1/Camera";
 import { criaAncora, Palavra } from "../video1/tempo";
 import { Modo } from "../video1/Video1";
-import { Traco, VERDE, VERDE_ESCURO, vida } from "../video37/componentes";
-import { CONDENSADA, CtaPalavra, EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima, Sobe, tamanhoImpacto } from "../ref8/componentes";
+import { Traco, VERDE_ESCURO } from "../video37/componentes";
+import { CONDENSADA, CtaPalavra, EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima, Sobe } from "../ref8/componentes";
 import config from "../../edicao/video41/config.json";
 import legendas from "./legendas-completa.json";
 import linha from "./linha-completa.json";
@@ -31,9 +31,11 @@ const trechoEm = (f: number) => {
 const zoomEm = (f: number) => { const s = trechoEm(f); return config.zooms.find((z) => z.de <= s && s < z.ate); };
 const divididaEm = (f: number) => { const s = trechoEm(f); return config.divididas.find((d) => d.de <= s && s < d.ate); };
 // Quadros [início, fim) do vídeo editado que caem numa faixa do original.
+// O 1º trecho é o gancho (repetido da parte final), por isso fica fora da busca.
+const GANCHO = trechos[0][1] - trechos[0][0];
 const janela = (de: number, ate: number): [number, number] => {
-  let acc = 0, ini = -1, fim = -1;
-  for (const [a, b] of trechos) {
+  let acc = GANCHO, ini = -1, fim = -1;
+  for (const [a, b] of trechos.slice(1)) {
     if (a / 30 >= de && a / 30 < ate) { if (ini < 0) ini = acc; fim = acc + b - a; }
     acc += b - a;
   }
@@ -49,20 +51,6 @@ const Cabecalho: React.FC = () => (
     <span style={{ fontSize: 28, fontWeight: 500, color: L.textoApoio }}>· IA da Meta</span>
   </div>
 );
-
-// ---------- Gancho ----------
-const Gancho: React.FC<{ ate: number }> = ({ ate }) => {
-  const f = useCurrentFrame();
-  if (f >= ate) return null;
-  const p = vida(f, 0, ate);
-  const t = "indica a Promptado?";
-  return (
-    <div style={{ position: "absolute", left: 0, width: 1080, top: 250, textAlign: "center", opacity: Math.min(1, p * 2), transform: `translateY(${(1 - Math.min(1, p * 1.5)) * -30}px)` }}>
-      <div style={{ fontFamily: FONTE, fontSize: 64, fontWeight: 800, color: "#fff", letterSpacing: "-0.04em", textShadow: "0 3px 14px rgba(0,0,0,0.6)" }}>A nova IA da Meta</div>
-      <div style={{ fontFamily: CONDENSADA, fontSize: tamanhoImpacto(t, 140), color: VERDE, textTransform: "uppercase", lineHeight: 1.05, textShadow: "0 4px 16px rgba(0,0,0,0.6)" }}>{t}</div>
-    </div>
-  );
-};
 
 // ---------- Cartões da metade de cima ----------
 const CartaoMuse: React.FC<{ de: number }> = ({ de }) => (
@@ -164,7 +152,8 @@ export const Video41: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const grupos = gruposR8(palavras, fimFala);
   const impactos: Impacto[] = [
     { de: a("será", 2, -0.05), ate: a("e", 3, -0.1), antes: "será que ele", texto: "recomendaria a Promptado?" },
-    { de: a("recomendou", 1, -0.05), ate: a("isso", 1, -0.05), antes: "ele recomendou", texto: "as maiores gringas" },
+    { de: a("recomendou", 2, -0.05), ate: a("isso", 1, -0.05), antes: "ele recomendou", texto: "as maiores gringas" },
+    { de: 0, ate: GANCHO, antes: "recomendou a gente como", texto: "a maior brasileira" },
   ];
   const camEstilo: React.CSSProperties | undefined = d ? { transform: `translateY(${EMENDA - d.y}px)` }
     : z ? { transform: `scale(${z.escala})`, transformOrigin: `${z.origem[0]}px ${z.origem[1]}px` } : undefined;
@@ -177,7 +166,9 @@ export const Video41: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
           </AbsoluteFill>
         ) : null}
 
-        <Gancho ate={75} />
+        {/* gancho: o trecho em que o MUSE recomenda a Promptado, antes do início */}
+        {f < GANCHO ? <CartaoResposta de={-12} acende={0} jaAceso /> : null}
+        {f >= GANCHO && f < GANCHO + 5 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - (f - GANCHO) / 5 }} /> : null}
         {/* metade de cima nas telas divididas */}
         {f >= m0 && f < m1 ? <CartaoMuse de={m0} /> : null}
         {f >= p0 && f < trouxe ? <CartaoPergunta de={p0} digita={p0 + 6} /> : null}
@@ -191,7 +182,7 @@ export const Video41: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
 
         {modo === "previa" ? (
           <>
-            {[m0, p0, r0].map((q) => <Sequence key={q} from={q - 3} durationInFrames={36}><Audio src={staticFile("sons/subida.wav")} volume={0.3} /></Sequence>)}
+            {[GANCHO, m0, p0, r0].map((q) => <Sequence key={q} from={q - 3} durationInFrames={36}><Audio src={staticFile("sons/subida.wav")} volume={0.3} /></Sequence>)}
             <Sequence from={p0 + 6} durationInFrames={50}><Audio src={staticFile("sons/teclas.wav")} volume={0.45} /></Sequence>
             <Sequence from={fimFala - 10} durationInFrames={fim - fimFala + 10}><Audio src={staticFile("sons/musiquinha.wav")} volume={0.6} /></Sequence>
           </>
