@@ -187,18 +187,42 @@ Elas aparecem de duas formas.
 
 ## 6. Quando usar cada estilo
 
-### ⭐ Estilo padrão: "Promptado" (unificado no vídeo 40, pedido do André)
+### ⭐ Estilo padrão: "Promptado" (vídeo 40, atualizado com a Referência 8 em 16/12/2026)
 
-Junta o melhor de A, C, D e E num estilo só: **dinâmico, interativo e atraente, sem cara de IA**. O movimento vem das imagens reais (cortes, zoom, gravação de tela), não de adesivos.
+**Referência principal: `estilo-referencia-8.md` (tela dividida).** É dinâmico, interativo e atraente **sem cara de IA**.
+O movimento vem de imagens reais (cortes, tela dividida com prova, zoom), não de adesivos.
 
-- **Legenda (da E):** 2 linhas centralizadas (x = 540) logo abaixo do queixo; palavra-chave em serifada itálica (verde; branca se a roupa for verde).
-- **Ritmo (da A):** cortes secos sem pausas e vícios; **zoom de corte** (~12%) nas frases fortes, alternando com o plano normal.
-- **Prova (da C):** gravação de tela em tela cheia, acelerada, quando ele testa ou mostra algo.
-- **Anotação à mão (da D):** círculo, seta ou frase curta em verde (Caveat) sobre a prova; no máximo 1–2 por vídeo.
-- **Marca e CTA (da E):** logo da Promptado quando ele fala a marca; CTA interativo no fim.
-- **Gancho:** título curto no topo nos primeiros ~2,5 s.
+- **Ritmo:**
+  - uma troca de cena a cada **~1,5 s**, alternando o rosto em tela cheia, a tela dividida e o zoom de corte (~12%);
+  - cortes secos sem pausas e sem vícios.
+- **Tela dividida (peça principal, da Ref 8):**
+  - metade de cima com a prova ou a explicação;
+  - metade de baixo com o rosto recortado (a câmera desce, o rosto não encolhe);
+  - a emenda fica em ~50% da altura, com degradê curto.
+  - Em cima entram coisas reais:
+    - gravação da plataforma Promptado (`public/editar/video33-plataforma.mp4`);
+    - resposta real do ChatGPT e de outras IAs, com zoom no ponto que importa;
+    - diagrama simples que se monta em fundo branco (ícone → caixa → linha que conecta);
+    - logo em cartão na cor da marca.
+- **Legenda (da Ref 8):**
+  - **Rosto em tela cheia:**
+    - branca, negrito (Geist), sombra leve;
+    - 1 linha de 2–4 palavras, centralizada (x = 540) no queixo ou peito (~63% da altura).
+  - **Linha de impacto:**
+    - na frase-chave, uma 2ª linha em **caixa alta, fonte condensada (Anton/Bebas, OFL), verde `#22C55E`, ~2x maior**;
+    - aparece 1 vez a cada 10–20 s;
+    - se a roupa for verde, fica branca.
+  - **Tela dividida:** a legenda vira **faixa verde com texto preto** em cima da emenda.
+- **Ícone flutuante:** quando ele cita um app ou uma IA (ChatGPT, Gemini, Promptado), o ícone aparece pequeno na frente do peito por ~2 s.
+- **Abertura:** gancho visual já no 1º segundo. Pode ser o André recortado na frente de uma animação do tema (requer máscara) ou um título curto no topo por ~2,5 s.
+- **Prova em tela cheia (da C):** gravação de tela acelerada quando ele testa algo. A anotação à mão em verde (da D) entra no máximo 1–2 vezes.
+- **CTA:** a opção principal é a **palavra-chave nos comentários** ("**[IA]** aqui nos comentários", com a palavra em caixa alta verde grande). A tela "clique no link abaixo" fica para vídeos de anúncio. A palavra é combinada no plano.
+- **Marca:** logo da Promptado em cartão quando ele fala a marca.
 - **Som:** whoosh na troca de cena, clique ao digitar, musiquinha no CTA (discreto).
-- **Não usar:** pílulas com emoji, notificações empilhadas, placar giratório, palavras gigantes repetindo a fala. No máximo 1 elemento gráfico por vez.
+- **Não usar:**
+  - pílulas com emoji, notificações empilhadas, placar giratório;
+  - palavras gigantes em toda frase.
+  - No máximo 1 elemento gráfico por vez.
 
 Os estilos A–E abaixo ficam como referência de peças; o padrão é o "Promptado". Usar B só em bastidores/eventos com várias pessoas, e D quando houver fotos de arquivo.
 
