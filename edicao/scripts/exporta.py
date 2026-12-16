@@ -12,7 +12,7 @@ import json, os, shutil, subprocess, sys
 
 video, v = sys.argv[1], sys.argv[2]
 RAIZ = "/home/user/andresantis/"
-COMP = {("video1", "curta"): "Video1-Curta", ("video1", "completa"): "Video1-Completa", ("video2", "completa"): "Video2", ("video3", "completa"): "Video3", ("video4", "completa"): "Video4", ("video5", "completa"): "Video5", ("video6", "completa"): "Video6", ("video7", "completa"): "Video7", ("video8", "completa"): "Video8", ("video13", "completa"): "Video13", ("video15", "completa"): "Video15", ("video16", "completa"): "Video16", ("video17", "completa"): "Video17", ("video18", "completa"): "Video18", ("video19", "completa"): "Video19", ("video20", "completa"): "Video20", ("video21", "completa"): "Video21", ("video22", "completa"): "Video22", ("video23", "completa"): "Video23", ("video24", "completa"): "Video24", ("video25", "completa"): "Video25", ("video26", "completa"): "Video26", ("video27", "completa"): "Video27", ("video28", "completa"): "Video28", ("video29", "completa"): "Video29", ("video30", "completa"): "Video30", ("video31", "completa"): "Video31", ("video32", "completa"): "Video32", ("video32b", "completa"): "Video32b", ("video33", "completa"): "Video33", ("video34", "completa"): "Video34", ("video35", "completa"): "Video35", ("video36", "completa"): "Video36", ("video37", "completa"): "Video37", ("video38", "completa"): "Video38", ("video39", "completa"): "Video39", ("video40", "completa"): "Video40"}.get((video, v)) or "Corte" + v[len("corte"):]
+COMP = {("video1", "curta"): "Video1-Curta", ("video1", "completa"): "Video1-Completa", ("video2", "completa"): "Video2", ("video3", "completa"): "Video3", ("video4", "completa"): "Video4", ("video5", "completa"): "Video5", ("video6", "completa"): "Video6", ("video7", "completa"): "Video7", ("video8", "completa"): "Video8", ("video13", "completa"): "Video13", ("video15", "completa"): "Video15", ("video16", "completa"): "Video16", ("video17", "completa"): "Video17", ("video18", "completa"): "Video18", ("video19", "completa"): "Video19", ("video20", "completa"): "Video20", ("video21", "completa"): "Video21", ("video22", "completa"): "Video22", ("video23", "completa"): "Video23", ("video24", "completa"): "Video24", ("video25", "completa"): "Video25", ("video26", "completa"): "Video26", ("video27", "completa"): "Video27", ("video28", "completa"): "Video28", ("video29", "completa"): "Video29", ("video30", "completa"): "Video30", ("video31", "completa"): "Video31", ("video32", "completa"): "Video32", ("video32b", "completa"): "Video32b", ("video33", "completa"): "Video33", ("video34", "completa"): "Video34", ("video35", "completa"): "Video35", ("video36", "completa"): "Video36", ("video37", "completa"): "Video37", ("video38", "completa"): "Video38", ("video39", "completa"): "Video39", ("video40", "completa"): "Video40", ("video41", "completa"): "Video41"}.get((video, v)) or "Corte" + v[len("corte"):]
 REUNIOES = ("video18", "video19", "video20")
 PROPS = (lambda modo: {"versao": v, "modo": modo}) if video == "video1" else (lambda modo: {"id": v, "modo": modo}) if v.startswith("corte") else (lambda modo: {"id": video, "modo": modo}) if video in REUNIOES else (lambda modo: {"modo": modo})
 COM_ZOOM = json.load(open(RAIZ + f"edicao/{video}/config.json")).get("zoom", True)
@@ -24,6 +24,9 @@ def crop_close(c):
     return f"crop={w}:{h}:{round(ox - ox / s)}:{round(oy - oy / s)},scale=1080:1920:flags=lanczos"
 # Zoom de corte opcional (config "zooms"): trechos que começam dentro de [de, ate) (segundos do original) ganham zoom, igual ao Video.tsx.
 ZOOMS = json.load(open(RAIZ + f"edicao/{video}/config.json")).get("zooms", [])
+# Tela dividida opcional (config "divididas", estilo da Ref 8): nos trechos que começam dentro de [de, ate), a metade de baixo
+# mostra a faixa y..y+960 do vídeo (rosto ou tela, sem encolher) e a metade de cima fica para o cartão das camadas.
+DIVIDIDAS = json.load(open(RAIZ + f"edicao/{video}/config.json")).get("divididas", [])
 NAVEGADOR = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
 CAMADAS = RAIZ + f"out/camadas-{video}-{v}/"
 AUDIO = RAIZ + f"out/audio-{video}-{v}.wav"
@@ -54,6 +57,8 @@ for i, (a, b) in enumerate(linha["trechos"]):
     if CLOSE and a >= CLOSE["desde_quadro_original"]: zoom = "," + crop_close(CLOSE)
     for z in ZOOMS:
         if z["de"] <= a / 30 < z["ate"]: zoom = "," + crop_close(z)
+    for d in DIVIDIDAS:
+        if d["de"] <= a / 30 < d["ate"]: zoom = f",crop=1080:960:0:{d['y']},pad=1080:1920:0:960:black"
     arq = TRECHOS + f"{i:03d}.mkv"
     subprocess.run(["ffmpeg", "-v", LOG, "-y", "-ss", f"{ss:.3f}", "-i", RAIZ + f"public/editar/{video}.mp4", "-an",
                     "-vf", f"trim=start={(a - 0.5) / 30 - ss:.4f}:end={(b - 0.5) / 30 - ss:.4f},setpts=PTS-STARTPTS{zoom}",

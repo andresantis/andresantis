@@ -1,0 +1,17 @@
+{
+ "_nota": "Vídeo 41 (Reels, estilo Promptado + Ref 8 tela dividida). 720x1280 29,97 fps (gravado de lado) -> 1080x1920 30 fps. Corta 'Estou explicando algumas coisas... otimizando' e 'E ele recomendou a gente aqui' (repetição). 'divididas': trechos com a metade de baixo mostrando a faixa y..y+960 do vídeo (rosto ou notebook) e a metade de cima com o cartão.",
+ "cortes": [[0, 0.72], [8.3, 11.46], [52.9, 54.62], [5.6, 5.6], [13.4, 13.4], [26.6, 26.6], [38.5, 38.5], [43.9, 43.9]],
+ "versoes": {"completa": [[0, 56.75]]},
+ "pausa_minima": 0.2,
+ "folga": [0.1, 0.06],
+ "zoom": false,
+ "zooms": [
+  {"de": 11.4, "ate": 13.4, "escala": 1.15, "origem": [540, 760]},
+  {"de": 38.5, "ate": 43.9, "escala": 1.2, "origem": [540, 900]}
+ ],
+ "divididas": [
+  {"de": 5.6, "ate": 8.3, "y": 260},
+  {"de": 26.6, "ate": 38.5, "y": 480},
+  {"de": 43.9, "ate": 56.75, "y": 480}
+ ]
+}
