@@ -1,0 +1,19 @@
+{
+ "_nota": "Vídeo 43 (Reels, estilo Promptado + Ref 8). 720x1280 -> 1080x1920. Quem criou a Promptado: gancho com título grande, tela dividida com a matéria da Band e depois com o artigo da PIPA, fechamento com 'Sua empresa aparece na resposta da IA?'. Corta a repetição 'se a sua empresa'.",
+ "cortes": [[37.1, 38.14], [2.66, 2.66], [43.15, 43.15], [55.72, 55.72], [57.55, 57.55], [61.45, 61.45]],
+ "versoes": {"completa": [[0, 68.35]]},
+ "pausa_minima": 0.2,
+ "folga": [0.1, 0.06],
+ "zoom": false,
+ "zooms": [
+  {"de": 2.6, "ate": 5.2, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 28.0, "ate": 33.5, "escala": 1.12, "origem": [540, 1050]},
+  {"de": 43.1, "ate": 44.9, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 55.7, "ate": 57.5, "escala": 1.12, "origem": [540, 1050]},
+  {"de": 61.4, "ate": 64.3, "escala": 1.1, "origem": [540, 1050]}
+ ],
+ "divididas": [
+  {"de": 5.2, "ate": 15.7, "y": 580},
+  {"de": 15.7, "ate": 27.65, "y": 580}
+ ]
+}

@@ -35,9 +35,11 @@ export const gruposR8 = (palavras: Palavra[], total: number, maxPalavras = 4): G
 export type Impacto = { de: number; ate: number; antes: string; texto: string };
 export const tamanhoImpacto = (texto: string, max = 130) => Math.min(max, Math.round(960 / (0.43 * texto.length)));
 
-export const LegendaR8: React.FC<{ grupos: Grupo[]; impactos?: Impacto[]; dividida: (f: number) => boolean; escondida?: boolean; y?: number; corImpacto?: string }> = ({
-  grupos, impactos = [], dividida, escondida, y = 1210, corImpacto = VERDE,
+export const LegendaR8: React.FC<{ grupos: Grupo[]; impactos?: Impacto[]; dividida: (f: number) => boolean; escondida?: boolean; y?: number; corImpacto?: string; contorno?: boolean }> = ({
+  grupos, impactos = [], dividida, escondida, y = 1210, corImpacto = VERDE, contorno = false,
 }) => {
+  // contorno: borda escura nas letras, para legenda em cima de roupa clara
+  const borda: React.CSSProperties = contorno ? { WebkitTextStroke: "7px rgba(12,12,14,0.92)", paintOrder: "stroke fill" } : {};
   const f = useCurrentFrame();
   if (escondida) return null;
   const imp = impactos.find((i) => f >= i.de && f < i.ate);
@@ -46,9 +48,9 @@ export const LegendaR8: React.FC<{ grupos: Grupo[]; impactos?: Impacto[]; dividi
     const tam = tamanhoImpacto(imp.texto);
     return (
       <div style={{ position: "absolute", left: 0, width: 1080, top: y - 40, textAlign: "center", fontFamily: FONTE }}>
-        <div style={{ fontSize: 50, fontWeight: 700, color: "#fff", letterSpacing: "-0.02em", textShadow: sombraTexto }}>{imp.antes}</div>
+        <div style={{ fontSize: 50, fontWeight: 700, color: "#fff", letterSpacing: "-0.02em", textShadow: sombraTexto, ...borda }}>{imp.antes}</div>
         <div style={{ fontFamily: CONDENSADA, fontSize: tam, lineHeight: 1.02, color: corImpacto, textTransform: "uppercase", letterSpacing: "-0.005em",
-          textShadow: "0 4px 12px rgba(0,0,0,0.6)", transform: `scale(${0.85 + 0.15 * p})`, opacity: p }}>{imp.texto}</div>
+          textShadow: "0 4px 12px rgba(0,0,0,0.6)", ...borda, transform: `scale(${0.85 + 0.15 * p})`, opacity: p }}>{imp.texto}</div>
       </div>
     );
   }
@@ -64,7 +66,7 @@ export const LegendaR8: React.FC<{ grupos: Grupo[]; impactos?: Impacto[]; dividi
   }
   return (
     <div style={{ position: "absolute", left: 60, width: 960, top: y, textAlign: "center", fontFamily: FONTE, fontSize: 52, fontWeight: 700, color: "#fff",
-      letterSpacing: "-0.02em", textShadow: sombraTexto }}>{g.texto}</div>
+      letterSpacing: "-0.02em", textShadow: sombraTexto, ...borda }}>{g.texto}</div>
   );
 };
 
