@@ -1,0 +1,136 @@
+{
+ "_nota": "Vídeo 45 (versão 1; as duas versões são a mesma gravação até 66 s). Reels, estilo Promptado + Ref 8: prints do grupo de WhatsApp (public/video44, dados pessoais borrados) e o case público do Dr. Vitor no site (public/video45/case-vitor.jpg) em cima, tela dividida. Corta a palavra 'puta'. CTA: comenta IA, minha equipe vai te chamar.",
+ "cortes": [
+  [
+   37.44,
+   37.77
+  ],
+  [
+   5.4,
+   5.4
+  ]
+ ],
+ "pausa_minima": 0.2,
+ "folga": [
+  0.1,
+  0.06
+ ],
+ "zoom": false,
+ "zooms": [
+  {
+   "de": 5.4,
+   "ate": 9.8,
+   "escala": 1.12,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 15.6,
+   "ate": 17.9,
+   "escala": 1.18,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 18.2,
+   "ate": 24.5,
+   "escala": 1.08,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 35.8,
+   "ate": 43.1,
+   "escala": 1.1,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 49.3,
+   "ate": 53.0,
+   "escala": 1.08,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 53.1,
+   "ate": 55.2,
+   "escala": 1.18,
+   "origem": [
+    540,
+    1050
+   ]
+  },
+  {
+   "de": 66.5,
+   "ate": 73.7,
+   "escala": 1.1,
+   "origem": [
+    540,
+    1050
+   ]
+  }
+ ],
+ "divididas": [
+  {
+   "de": 0,
+   "ate": 2.7,
+   "y": 600,
+   "print": "A"
+  },
+  {
+   "de": 24.5,
+   "ate": 33.4,
+   "y": 600,
+   "print": "CASE"
+  },
+  {
+   "de": 33.4,
+   "ate": 35.8,
+   "y": 600,
+   "print": "F"
+  },
+  {
+   "de": 43.1,
+   "ate": 46.6,
+   "y": 600,
+   "print": "D"
+  },
+  {
+   "de": 46.6,
+   "ate": 48.8,
+   "y": 600,
+   "print": "todos"
+  },
+  {
+   "de": 58.7,
+   "ate": 62.4,
+   "y": 600,
+   "print": "B"
+  },
+  {
+   "de": 62.4,
+   "ate": 66.3,
+   "y": 600,
+   "print": "C"
+  }
+ ],
+ "versoes": {
+  "completa": [
+   [
+    0,
+    77.1
+   ]
+  ]
+ }
+}
