@@ -1,0 +1,27 @@
+{
+ "_nota": "Vídeo 44b (nova versão gravada do vídeo 44, Reels, estilo Promptado + Ref 8). Prints do grupo de WhatsApp do vídeo 44 (public/video44, dados pessoais borrados, inclusive nome e foto do Dr. Vitor) em cima, tela dividida. Corta 'empresas, vamos dizer assim', 'o Dr. Fernando é um cirurgião plástico' (quem é cirurgião é o Lucas) e 'isso é,'. CTA: link aqui embaixo + diagnóstico gratuito.",
+ "cortes": [[17.12, 18.9], [34.7, 36.45], [39.56, 40.18], [15.7, 15.7], [59.44, 59.44], [60.28, 60.28], [67.35, 67.35]],
+ "versoes": {"completa": [[0, 74.85]]},
+ "pausa_minima": 0.2,
+ "folga": [0.1, 0.06],
+ "zoom": false,
+ "zooms": [
+  {"de": 7.9, "ate": 10.5, "escala": 1.12, "origem": [540, 1050]},
+  {"de": 15.65, "ate": 17.2, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 18.85, "ate": 23.5, "escala": 1.08, "origem": [540, 1050]},
+  {"de": 23.5, "ate": 24.85, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 40.1, "ate": 44.1, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 53.6, "ate": 57.9, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 59.4, "ate": 60.25, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 67.3, "ate": 71.5, "escala": 1.08, "origem": [540, 1050]}
+ ],
+ "divididas": [
+  {"de": 0, "ate": 3.8, "y": 600, "print": "A"},
+  {"de": 24.9, "ate": 28.7, "y": 600, "print": "C"},
+  {"de": 28.7, "ate": 30.6, "y": 600, "print": "F"},
+  {"de": 30.6, "ate": 34.75, "y": 600, "print": "D"},
+  {"de": 36.4, "ate": 37.8, "y": 600, "print": "B"},
+  {"de": 37.8, "ate": 39.6, "y": 600, "print": "A2"},
+  {"de": 47.9, "ate": 53.6, "y": 600, "print": "E"}
+ ]
+}

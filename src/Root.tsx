@@ -63,6 +63,7 @@ import { duracaoVideo43, Video43 } from "./video43/Video43";
 import { Capa43 } from "./video43/Capa";
 import { duracaoVideo44, Video44 } from "./video44/Video44";
 import { Capa44 } from "./video44/Capa";
+import { duracaoVideo44b, Video44b } from "./video44b/Video44b";
 import { duracaoVideo32b, Video32b } from "./video32b/Video32b";
 import { duracaoReuniao, Reuniao } from "./reunioes/Reuniao";
 import { CapaReuniao } from "./reunioes/Capa";
@@ -367,6 +368,13 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="Capa44" component={Capa44} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb44" component={Capa44} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
+      <Composition
+        id="Video44b"
+        component={Video44b}
+        durationInFrames={duracaoVideo44b()}
+        defaultProps={{ modo: "previa" as const }}
+        {...FORMATO_VERTICAL}
+      />
       <Composition id="Capa41" component={Capa41} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb41" component={Capa41} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
       <Composition id="Capa40" component={Capa40} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
