@@ -5,7 +5,7 @@ import { Camera, FonteVideo } from "../video1/Camera";
 import { Palavra } from "../video1/tempo";
 import { Modo } from "../video1/Video1";
 import { VERDE, vida } from "../video37/componentes";
-import { CtaPalavra, EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima } from "../ref8/componentes";
+import { EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima } from "../ref8/componentes";
 import config from "../../edicao/video44/config.json";
 import legendas from "./legendas-completa.json";
 import linha from "./linha-completa.json";
@@ -13,7 +13,7 @@ import linha from "./linha-completa.json";
 // Vídeo 44 (Reels): cliente indicando cliente. Estilo padrão "Promptado" com a Referência 8:
 // prints reais do grupo de WhatsApp na metade de cima (tela dividida), com telefones, fotos e nomes de terceiros borrados.
 const FONTE_VIDEO = { video: "editar/video44.mp4", mascaras: "", mascarasInv: "", zoom: false };
-const SEGURA = 30; // 1 s a mais no fim com o CTA
+const SEGURA = 45; // 1,5 s a mais no fim
 const trechos = linha.trechos as [number, number][];
 export const duracaoVideo44 = () => linha.duracaoQuadros + SEGURA;
 const s = (t: number) => Math.round(t * 30); // segundos do vídeo editado -> quadros
@@ -43,13 +43,11 @@ const VISIVEL = EMENDA - 150; // altura útil entre a etiqueta e a faixa da lege
 type Print = { arq: string; h: number; hl: [number, number, number, number] };
 const PRINTS: Record<string, Print> = {
   A: { arq: "A", h: 1020, hl: [60, 190, 1130, 390] },
-  A2: { arq: "A", h: 1020, hl: [60, 190, 1130, 390] },
-  F: { arq: "F", h: 800, hl: [60, 500, 960, 760] },
   B: { arq: "B", h: 1090, hl: [60, 700, 1150, 1075] },
   B2: { arq: "B", h: 1090, hl: [40, 0, 1150, 690] },
   C: { arq: "C", h: 930, hl: [60, 330, 1150, 575] },
   D: { arq: "D", h: 1200, hl: [270, 1000, 1285, 1195] },
-  E: { arq: "E", h: 1060, hl: [60, 20, 1150, 250] },
+  E: { arq: "E", h: 1060, hl: [60, 770, 1160, 945] },
 };
 const MONTAGEM = ["A", "C", "D", "E", "B"];
 
@@ -71,14 +69,11 @@ const CartaoPrint: React.FC<{ id: string; de: number; destaque: number }> = ({ i
   const off = interpolate(f, [destaque - 8, destaque + 8], [0, alvo], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ent = vida(f, de);
   const d = vida(f, destaque);
-  // zoom lento na mensagem destacada
-  const zoom = interpolate(f, [destaque, destaque + 60], [1, 1.1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const ox = ((p.hl[0] + p.hl[2]) / 2) * K, oy = ((p.hl[1] + p.hl[3]) / 2) * K;
   return (
     <MetadeCima fundo="#0B141A">
       <Etiqueta />
       <div style={{ position: "absolute", left: 0, top: 100, width: 1080, height: alt, opacity: Math.min(1, ent * 1.6),
-        transform: `translateY(${(1 - ent) * 40 - off}px) scale(${zoom})`, transformOrigin: `${ox}px ${oy}px` }}>
+        transform: `translateY(${(1 - ent) * 40 - off}px)` }}>
         <Img src={staticFile(`video44/print-${p.arq}.png`)} style={{ width: 1080, height: alt }} />
         {f >= destaque ? (
           <div style={{ position: "absolute", left: p.hl[0] * K, top: p.hl[1] * K, width: (p.hl[2] - p.hl[0]) * K, height: (p.hl[3] - p.hl[1]) * K,
@@ -130,15 +125,14 @@ export const Video44: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
   const d = divididaEm(f);
   const grupos = gruposR8(palavras, fimFala);
   const janelas = config.divididas.map((x) => ({ id: x.print, j: janela(x.de, x.ate) }));
-  const destaques: Record<string, number> = { A: 2, C: s(23.1), F: 0, D: s(28.4), B: s(31.7), A2: 0, E: 0 };
+  const destaques: Record<string, number> = { A: 2, B: s(7.5), E: s(17.4), C: s(23.0), D: s(28.3), B2: s(34.2) };
   const impactos: Impacto[] = [
-    { de: s(15.0), ate: s(16.45), antes: "a IA responde com", texto: "dois ou três nomes" },
-    { de: s(40.2), ate: s(41.25), antes: "", texto: "o cliente indica" },
-    { de: s(49.35), ate: s(50.2), antes: "", texto: "o momento é agora" },
-    { de: s(55.25), ate: s(56.35), antes: "a era da IA", texto: "já começou" },
+    { de: s(15.1), ate: s(16.5), antes: "a IA responde com", texto: "dois ou três nomes" },
+    { de: s(46.2), ate: s(47.3), antes: "", texto: "o cliente indica" },
+    { de: s(57.55), ate: s(58.5), antes: "", texto: "o momento é agora" },
+    { de: s(68.35), ate: s(69.25), antes: "a era da IA", texto: "já começou" },
   ];
-  const contato = s(50.2);
-  const cta = s(56.4); // "E se você não está correndo atrás disso..."
+  const contato = s(63.25);
   const camEstilo: React.CSSProperties | undefined = d ? { transform: `translateY(${EMENDA - d.y}px)` }
     : z ? { transform: `scale(${z.escala})`, transformOrigin: `${z.origem[0]}px ${z.origem[1]}px` } : undefined;
   return (
@@ -151,17 +145,16 @@ export const Video44: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
         ) : null}
 
         {janelas.map(({ id, j: [ini, fimJ] }) => (f >= ini && f < fimJ
-          ? (id === "todos" ? <Montagem key={id} de={ini} ate={fimJ} /> : <CartaoPrint key={id} id={id} de={ini} destaque={Math.max(ini + 8, destaques[id])} />)
+          ? (id === "todos" ? <Montagem key={id} de={ini} ate={fimJ} /> : <CartaoPrint key={id} id={id} de={ini} destaque={Math.max(ini + 2, destaques[id])} />)
           : null))}
-        <SeloPromptado de={contato} ate={cta} />
+        <SeloPromptado de={contato} ate={fim} />
 
-        <LegendaR8 grupos={grupos} impactos={impactos} dividida={(q) => !!divididaEm(q)} escondida={f >= cta} y={1620} contorno />
-        <CtaPalavra de={cta} palavra="IA" linha="comenta aqui embaixo" detalhe="que eu te mando o diagnóstico grátis no direct" />
+        <LegendaR8 grupos={grupos} impactos={impactos} dividida={(q) => !!divididaEm(q)} escondida={f >= fimFala} y={1620} contorno />
 
         {modo === "previa" ? (
           <>
             {janelas.map(({ id, j: [ini] }) => <Sequence key={id} from={Math.max(0, ini - 3)} durationInFrames={36}><Audio src={staticFile("sons/subida.wav")} volume={0.2} /></Sequence>)}
-            <Sequence from={cta} durationInFrames={fim - cta}><Audio src={staticFile("sons/musiquinha.wav")} volume={0.45} /></Sequence>
+            <Sequence from={contato} durationInFrames={fim - contato}><Audio src={staticFile("sons/musiquinha.wav")} volume={0.45} /></Sequence>
           </>
         ) : null}
       </AbsoluteFill>

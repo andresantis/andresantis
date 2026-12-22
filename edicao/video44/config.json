@@ -1,28 +1,27 @@
 {
- "_nota": "Vídeo 44 (Reels, estilo Promptado + Ref 8), versão do roteiro final (45-60 s). Prints do grupo de WhatsApp em cima (tela dividida), com telefones, nomes e fotos borrados (inclusive do Dr. Vitor, até ele autorizar). Corta 'O Dr. Fernando é um cirurgião plástico', 'deixando todos os prints / o que eu quero dizer com isso', 'há um bom tempo isso' e 'Não espera 2027 / se chegou a 2027'.",
- "cortes": [[35.35, 37.3], [43.85, 49.33], [58.72, 61.45], [64.8, 65.24], [68.08, 73.22], [7.0, 7.0], [16.9, 16.9], [32.05, 32.05], [53.5, 53.5]],
+ "_nota": "Vídeo 44 (Reels, estilo Promptado + Ref 8). 720x1280 -> 1080x1920. Cliente indicando cliente: prints do grupo de WhatsApp em cima (tela dividida), com telefones, fotos e nomes de terceiros borrados.",
+ "cortes": [[64.8, 65.24], [16.9, 16.9], [53.5, 53.5]],
  "versoes": {"completa": [[0, 84.2]]},
  "pausa_minima": 0.2,
  "folga": [0.1, 0.06],
  "zoom": false,
  "zooms": [
-  {"de": 6.9, "ate": 11.8, "escala": 1.12, "origem": [540, 1050]},
+  {"de": 11.9, "ate": 16.85, "escala": 1.1, "origem": [540, 1050]},
   {"de": 16.85, "ate": 19.35, "escala": 1.18, "origem": [540, 1050]},
-  {"de": 19.35, "ate": 25.0, "escala": 1.08, "origem": [540, 1050]},
-  {"de": 49.3, "ate": 53.4, "escala": 1.1, "origem": [540, 1050]},
-  {"de": 53.4, "ate": 54.7, "escala": 1.18, "origem": [540, 1050]},
-  {"de": 61.4, "ate": 65.0, "escala": 1.1, "origem": [540, 1050]},
-  {"de": 67.1, "ate": 68.2, "escala": 1.18, "origem": [540, 1050]},
-  {"de": 73.2, "ate": 76.6, "escala": 1.08, "origem": [540, 1050]},
-  {"de": 77.9, "ate": 79.95, "escala": 1.18, "origem": [540, 1050]}
+  {"de": 48.0, "ate": 53.4, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 53.4, "ate": 55.0, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 59.3, "ate": 65.0, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 67.1, "ate": 68.4, "escala": 1.18, "origem": [540, 1050]},
+  {"de": 70.7, "ate": 75.4, "escala": 1.1, "origem": [540, 1050]},
+  {"de": 77.9, "ate": 79.9, "escala": 1.18, "origem": [540, 1050]}
  ],
  "divididas": [
   {"de": 0, "ate": 3.8, "y": 600, "print": "A"},
+  {"de": 3.8, "ate": 11.8, "y": 600, "print": "B"},
+  {"de": 19.3, "ate": 25.0, "y": 600, "print": "E"},
   {"de": 25.0, "ate": 30.5, "y": 600, "print": "C"},
-  {"de": 30.5, "ate": 32.0, "y": 600, "print": "F"},
-  {"de": 32.0, "ate": 35.4, "y": 600, "print": "D"},
-  {"de": 37.3, "ate": 40.7, "y": 600, "print": "B"},
-  {"de": 40.7, "ate": 43.9, "y": 600, "print": "A2"},
-  {"de": 54.7, "ate": 58.75, "y": 600, "print": "E"}
+  {"de": 30.5, "ate": 37.5, "y": 600, "print": "D"},
+  {"de": 37.5, "ate": 44.1, "y": 600, "print": "B2"},
+  {"de": 44.1, "ate": 47.6, "y": 600, "print": "todos"}
  ]
 }
