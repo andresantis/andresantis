@@ -389,6 +389,13 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ modo: "previa" as const, versao: "v2" as const }}
         {...FORMATO_VERTICAL}
       />
+      <Composition
+        id="Video46"
+        component={Video45}
+        durationInFrames={duracaoVideo45("v3")}
+        defaultProps={{ modo: "previa" as const, versao: "v3" as const }}
+        {...FORMATO_VERTICAL}
+      />
 
       <Composition id="Capa41" component={Capa41} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb41" component={Capa41} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />

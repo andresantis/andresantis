@@ -5,7 +5,7 @@ import { Camera, FonteVideo } from "../video1/Camera";
 import { Palavra } from "../video1/tempo";
 import { Modo } from "../video1/Video1";
 import { VERDE, vida } from "../video37/componentes";
-import { CtaPalavra, EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima } from "../ref8/componentes";
+import { CONDENSADA, CtaPalavra, EMENDA, gruposR8, Impacto, LegendaR8, MetadeCima } from "../ref8/componentes";
 import config1 from "../../edicao/video45/config.json";
 import config2 from "../../edicao/video45b/config.json";
 import legendas1 from "./legendas-completa.json";
@@ -16,14 +16,15 @@ import linha2 from "../video45b/linha-completa.json";
 // Vídeo 45 (Reels), duas versões da mesma gravação (só o CTA muda). Estilo padrão "Promptado" com a Referência 8:
 // prints do grupo de WhatsApp (public/video44, dados pessoais borrados) e o case público do Dr. Vitor no site
 // (public/video45) na metade de cima, tela dividida; CTA de palavra-chave "IA" nos comentários.
-type Versao = "v1" | "v2";
+type Versao = "v1" | "v2" | "v3";
 const DADOS = {
-  v1: { config: config1, legendas: legendas1, linha: linha1, video: "editar/video45.mp4", cta: 67.06, antesCta: 60.3, detalhe: "que a minha equipe vai te chamar" },
-  v2: { config: config2, legendas: legendas2, linha: linha2, video: "editar/video45b.mp4", cta: 66.88, antesCta: 60.1, detalhe: "que eu te envio o link do diagnóstico gratuito" },
+  v1: { config: config1, legendas: legendas1, linha: linha1, video: "editar/video45.mp4", cta: 67.06, antesCta: 60.3, detalhe: "que a minha equipe vai te chamar", final: "escuro", segura: 30 },
+  v2: { config: config2, legendas: legendas2, linha: linha2, video: "editar/video45b.mp4", cta: 66.88, antesCta: 60.1, detalhe: "que eu te envio o link do diagnóstico gratuito", final: "escuro", segura: 30 },
+  // Vídeo 46: mesma gravação da v2 (edicao/video46 é cópia de edicao/video45b); só o final muda: tela final da Promptado.
+  v3: { config: config2, legendas: legendas2, linha: linha2, video: "editar/video46.mp4", cta: 66.88, antesCta: 60.1, detalhe: "", final: "promptado", segura: 45 },
 };
-const SEGURA = 30; // 1 s a mais no fim com o CTA
 const s = (t: number) => Math.round(t * 30); // segundos do vídeo editado -> quadros
-export const duracaoVideo45 = (v: Versao) => DADOS[v].linha.duracaoQuadros + SEGURA;
+export const duracaoVideo45 = (v: Versao) => DADOS[v].linha.duracaoQuadros + DADOS[v].segura; // segura = tempo a mais no fim com o CTA
 
 type Dividida = { de: number; ate: number; y: number; print: string };
 type Zoom = { de: number; ate: number; escala: number; origem: number[] };
@@ -139,6 +140,30 @@ const SeloPromptado: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
   );
 };
 
+// Tela final da Promptado (vídeo 46): cartão no topo, com o André aparecendo embaixo.
+const TelaFinal: React.FC<{ de: number }> = ({ de }) => {
+  const f = useCurrentFrame();
+  if (f < de) return null;
+  const p = Math.min(1, vida(f, de) * 1.6);
+  const pulso = 1 + 0.05 * Math.abs(Math.sin((f - de) / 7));
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 90, display: "flex", justifyContent: "center", opacity: p, transform: `translateY(${(1 - p) * -30}px) scale(${0.94 + 0.06 * p})` }}>
+      <div style={{ width: 900, background: "#fff", borderRadius: 40, padding: "34px 30px 40px", textAlign: "center", fontFamily: FONTE, color: "#0C0C0E",
+        boxShadow: "0 24px 60px rgba(0,0,0,0.35)" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 16, fontSize: 56, fontWeight: 800, letterSpacing: "-0.05em" }}>
+          <LogoPromptado tamanho={60} cor="#0C0C0E" /> Promptado
+        </div>
+        <div style={{ marginTop: 10, fontFamily: CONDENSADA, fontSize: 120, lineHeight: 1.02, color: VERDE, textTransform: "uppercase" }}>Diagnóstico gratuito</div>
+        <div style={{ marginTop: 14, fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em", display: "inline-flex", alignItems: "center", gap: 14 }}>
+          comenta
+          <span style={{ display: "inline-block", background: VERDE, color: "#0C0C0E", fontFamily: CONDENSADA, fontSize: 64, padding: "2px 22px", borderRadius: 14, transform: `scale(${pulso})` }}>IA</span>
+          aqui embaixo
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const Video45: React.FC<{ modo?: Modo; versao?: Versao }> = ({ modo = "previa", versao = "v1" }) => {
   const f = useCurrentFrame();
   const dd = DADOS[versao];
@@ -146,7 +171,8 @@ export const Video45: React.FC<{ modo?: Modo; versao?: Versao }> = ({ modo = "pr
   const { zoomEm, divididaEm, janela } = ferramentas(trechos, dd.config.zooms, dd.config.divididas);
   const palavras = dd.legendas as Palavra[];
   const fimFala = dd.linha.duracaoQuadros;
-  const fim = fimFala + SEGURA;
+  const fim = fimFala + dd.segura;
+  const telaFinal = dd.final === "promptado";
   const z = zoomEm(f);
   const d = divididaEm(f);
   const grupos = gruposR8(palavras, fimFala);
@@ -172,9 +198,10 @@ export const Video45: React.FC<{ modo?: Modo; versao?: Versao }> = ({ modo = "pr
           ? (id === "todos" ? <Montagem key={id} de={ini} ate={fimJ} /> : <CartaoPrint key={id} id={id} de={ini} destaque={Math.max(ini + 8, destaques[id])} />)
           : null))}
         <SeloPromptado de={s(dd.antesCta)} ate={cta} />
+        {telaFinal ? <TelaFinal de={cta} /> : null}
 
-        <LegendaR8 grupos={grupos} impactos={impactos} dividida={(q) => !!divididaEm(q)} escondida={f >= cta} y={1620} contorno />
-        <CtaPalavra de={cta} palavra="IA" linha="comenta aqui embaixo" detalhe={dd.detalhe} />
+        <LegendaR8 grupos={grupos} impactos={impactos} dividida={(q) => !!divididaEm(q)} escondida={telaFinal ? f >= fimFala : f >= cta} y={1620} contorno />
+        {telaFinal ? null : <CtaPalavra de={cta} palavra="IA" linha="comenta aqui embaixo" detalhe={dd.detalhe} />}
 
         {modo === "previa" ? (
           <>
