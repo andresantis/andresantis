@@ -2,7 +2,7 @@ import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, stati
 import { loadFont } from "@remotion/fonts";
 import { FONTE } from "../marca";
 
-// Anúncio de gravidez (André e Mariely): retrospectiva 2021 -> 2026 e a virada para o ultrassom.
+// Anúncio de gravidez (André e Mariely): retrospectiva 2021 -> 2026 e a virada para a barriga e o ultrassom em vídeo.
 // Pensado para a música "Perfect" (Ed Sheeran, ~63 BPM): cada corte cai numa batida (1 batida = 0,952 s).
 // A música é colocada no Instagram na hora de postar; o arquivo sai sem som.
 const SERIFA = "Instrument Serif";
@@ -11,7 +11,7 @@ loadFont({ family: SERIFA, url: staticFile("fontes/InstrumentSerif-Italic.woff2"
 const BATIDA = (30 * 60) / 63; // quadros por batida
 const FUNDE = 12; // quadros de fusão entre uma cena e a próxima
 
-type Cena = { img?: string; video?: string; ano?: string; texto: string; batidas: number; tipo?: "foto" | "preto" | "ultrassom" };
+type Cena = { img?: string; video?: string; ano?: string; texto: string; batidas: number; tipo?: "foto" | "preto" | "ultrassom" | "tela" };
 const CENAS: Cena[] = [
   { img: "f00.jpg", ano: "2021", texto: "2021. Foi aqui que\ntudo começou.", batidas: 4 },
   { img: "f01.jpg", ano: "2021", texto: "Natal em família,\ncom nossos cachorros", batidas: 3 },
@@ -28,9 +28,10 @@ const CENAS: Cena[] = [
   { img: "f12.jpg", ano: "2025", texto: "O dia mais lindo\ndas nossas vidas", batidas: 3 },
   { img: "f13.jpg", ano: "2025", texto: "Começando nossa\nvida a dois", batidas: 3 },
   { video: "fogos.mp4", ano: "2026", texto: "2026 chegou…", batidas: 3 },
-  { tipo: "preto", texto: "E agora, o nosso\nmaior presente…", batidas: 4 },
-  { img: "f16.jpg", tipo: "ultrassom", texto: "Estamos grávidos.", batidas: 5 },
-  { img: "f17.jpg", tipo: "ultrassom", texto: "Nosso bebê\nestá a caminho.", batidas: 5 },
+  { video: "barriga.mp4", tipo: "tela", texto: "E agora, o nosso\nmaior presente…", batidas: 4 },
+  { video: "us2d.mp4", texto: "Estamos grávidos.", batidas: 4 },
+  { video: "us3d.mp4", texto: "Nosso bebê\nestá a caminho.", batidas: 6 },
+  { video: "reacao.mp4", tipo: "tela", texto: "", batidas: 4 },
   { img: "f18.jpg", ano: "2026", texto: "2027 vai ser o ano mais\nlindo das nossas vidas", batidas: 7 },
 ];
 const SEGURA = 45; // 1,5 s a mais na última cena
@@ -83,6 +84,19 @@ const CenaFoto: React.FC<{ c: Cena; dur: number; i: number }> = ({ c, dur, i }) 
   );
 };
 
+// vídeo em tela cheia (barriga, reação), com um degradê para o texto
+const CenaTela: React.FC<{ c: Cena; dur: number }> = ({ c, dur }) => {
+  const f = useCurrentFrame();
+  const op = interpolate(f, [0, FUNDE], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000", opacity: op }}>
+      <Midia c={c} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }} />
+      {c.texto ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} /> : null}
+      {c.texto ? <Texto texto={c.texto} dur={dur} y={1380} fundo={false} tam={78} /> : null}
+    </AbsoluteFill>
+  );
+};
+
 const CenaPreta: React.FC<{ c: Cena; dur: number }> = ({ c, dur }) => {
   const f = useCurrentFrame();
   const op = interpolate(f, [0, FUNDE + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -118,6 +132,7 @@ export const Gravidez: React.FC = () => (
       return (
         <Sequence key={i} from={de} durationInFrames={dur + (ultima ? 0 : FUNDE)}>
           {c.tipo === "preto" ? <CenaPreta c={c} dur={dur} />
+            : c.tipo === "tela" ? <CenaTela c={c} dur={dur} />
             : c.tipo === "ultrassom" ? <CenaUltrassom c={c} dur={dur} batimento={i === 17} />
             : <CenaFoto c={c} dur={ultima ? dur + 100 : dur} i={i} />}
         </Sequence>
