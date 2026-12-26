@@ -11,28 +11,25 @@ loadFont({ family: SERIFA, url: staticFile("fontes/InstrumentSerif-Italic.woff2"
 const BATIDA = (30 * 60) / 63; // quadros por batida
 const FUNDE = 12; // quadros de fusão entre uma cena e a próxima
 
-type Cena = { img?: string; video?: string; ano?: string; texto: string; batidas: number; tipo?: "foto" | "preto" | "ultrassom" | "tela" };
+type Cena = { img?: string; pos?: string; video?: string; ano?: string; texto: string; batidas: number; tipo?: "foto" | "preto" | "ultrassom" | "tela" };
 const CENAS: Cena[] = [
-  { img: "f00.jpg", ano: "2021", texto: "2021. Foi aqui que\ntudo começou.", batidas: 4 },
-  { img: "f01.jpg", ano: "2021", texto: "Natal em família,\ncom nossos cachorros", batidas: 3 },
-  { img: "f02.jpg", ano: "2022", texto: "Muitas risadas,\nmuito amor", batidas: 3 },
-  { img: "f03.jpg", ano: "2022", texto: "E a certeza\nsó crescia", batidas: 3 },
-  { img: "f04.jpg", ano: "2022", texto: "Mais um Natal,\no mesmo amor", batidas: 3 },
-  { img: "f05.jpg", ano: "2023", texto: "O mundo ficou\npequeno pra nós", batidas: 3 },
-  { img: "f06.jpg", ano: "2023", texto: "E ela disse sim", batidas: 4 },
-  { img: "f07.jpg", ano: "2023", texto: "Vivendo um sonho", batidas: 3 },
-  { img: "f08.jpg", ano: "2024", texto: "Escolhendo você\ntodos os dias", batidas: 3 },
-  { img: "f09.jpg", ano: "2024", texto: "Colecionando\nmomentos", batidas: 3 },
-  { img: "f10.jpg", ano: "2024", texto: "Nossa família,\nnosso lar", batidas: 3 },
-  { img: "f11.jpg", ano: "2025", texto: "Nos tornamos um só", batidas: 4 },
-  { img: "f12.jpg", ano: "2025", texto: "O dia mais lindo\ndas nossas vidas", batidas: 3 },
-  { img: "f13.jpg", ano: "2025", texto: "Começando nossa\nvida a dois", batidas: 3 },
+  { img: "p_praia.jpg", pos: "72% 50%", ano: "2021", texto: "2021. Foi aqui que\ntudo começou.", batidas: 4 },
+  { img: "p_natal21.jpg", ano: "2021", texto: "Natal em família,\ncom nossos cachorros", batidas: 3 },
+  { img: "p_barcelona.jpg", ano: "2023", texto: "O mundo ficou\npequeno pra nós", batidas: 3 },
+  { img: "p_piscina.jpg", texto: "Lado a lado,\nsempre", batidas: 3 },
+  { img: "p_disney.jpg", ano: "2024", texto: "Colecionando\nmomentos", batidas: 3 },
+  { img: "p_casamento.jpg", ano: "2025", texto: "Nos tornamos um só", batidas: 4 },
+  { img: "p_cachorros.jpg", ano: "2025", texto: "O dia mais lindo\ndas nossas vidas", batidas: 3 },
   { video: "fogos.mp4", ano: "2026", texto: "2026 chegou…", batidas: 3 },
+  { img: "p_barco.jpg", ano: "2026", texto: "Vivendo cada\nmomento juntos", batidas: 3 },
+  { video: "europa.mp4", ano: "2026", texto: "Mais um sonho\nrealizado", batidas: 3 },
+  { video: "umano.mp4", ano: "2026", texto: "1 ano de casados", batidas: 3 },
+  { video: "italia.mp4", ano: "2026", texto: "Te amo cada\ndia mais", batidas: 3 },
   { video: "barriga.mp4", tipo: "tela", texto: "E agora, o nosso\nmaior presente…", batidas: 4 },
   { video: "us2d.mp4", texto: "Estamos grávidos.", batidas: 4 },
   { video: "us3d.mp4", texto: "Nosso bebê\nestá a caminho.", batidas: 6 },
   { video: "reacao.mp4", tipo: "tela", texto: "", batidas: 4 },
-  { img: "f18.jpg", ano: "2026", texto: "2027 vai ser o ano mais\nlindo das nossas vidas", batidas: 7 },
+  { img: "p_natal26.jpg", ano: "2026", texto: "2027 vai ser o ano mais\nlindo das nossas vidas", batidas: 7 },
 ];
 const SEGURA = 45; // 1,5 s a mais na última cena
 const inicios: number[] = [];
@@ -76,7 +73,7 @@ const CenaFoto: React.FC<{ c: Cena; dur: number; i: number }> = ({ c, dur, i }) 
     <AbsoluteFill style={{ opacity: op, backgroundColor: "#000" }}>
       <Midia c={c} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(46px) brightness(0.55)", transform: "scale(1.25)" }} />
       <div style={{ position: "absolute", left: 80, top: 330, width: 920, height: 1080, borderRadius: 30, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.55)" }}>
-        <Midia c={c} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} />
+        <Midia c={c} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: c.pos ?? "50% 50%", transform: `scale(${z})`, transformOrigin: c.pos ?? "50% 50%" }} />
       </div>
       {c.ano ? <Ano ano={c.ano} /> : null}
       <Texto texto={c.texto} dur={dur} y={1450} />
