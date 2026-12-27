@@ -29,6 +29,8 @@ const CENAS: Cena[] = [
   { video: "us2d.mp4", texto: "Estamos grávidos.", batidas: 4 },
   { video: "us3d.mp4", texto: "Nosso bebê\nestá a caminho.", batidas: 6 },
   { video: "reacao.mp4", tipo: "tela", texto: "", batidas: 4 },
+  { video: "barriga2.mp4", tipo: "tela", texto: "", batidas: 3 },
+  { video: "barriga3.mp4", tipo: "tela", texto: "", batidas: 4 },
   { img: "p_natal26.jpg", ano: "2026", texto: "2027 vai ser o ano mais\nlindo das nossas vidas", batidas: 7 },
 ];
 const SEGURA = 45; // 1,5 s a mais na última cena
