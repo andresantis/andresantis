@@ -66,6 +66,7 @@ import { Capa44 } from "./video44/Capa";
 import { duracaoVideo44b, Video44b } from "./video44b/Video44b";
 import { duracaoVideo45, Video45 } from "./video45/Video45";
 import { duracaoVideo47, Video47 } from "./video47/Video47";
+import { Capa47 } from "./video47/Capa";
 import { duracaoGravidez, Gravidez, GravidezCapa } from "./gravidez/Gravidez";
 import { duracaoVideo32b, Video32b } from "./video32b/Video32b";
 import { duracaoReuniao, Reuniao } from "./reunioes/Reuniao";
@@ -399,6 +400,8 @@ export const RemotionRoot: React.FC = () => {
         {...FORMATO_VERTICAL}
       />
       <Composition id="Video47" component={Video47} durationInFrames={duracaoVideo47} {...FORMATO_VERTICAL} />
+      <Composition id="Capa47" component={Capa47} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
+      <Composition id="Thumb47" component={Capa47} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
       <Composition id="Gravidez" component={Gravidez} durationInFrames={duracaoGravidez} {...FORMATO_VERTICAL} />
       <Composition id="GravidezYouTube" component={Gravidez} durationInFrames={duracaoGravidez} fps={30} width={1920} height={1080} defaultProps={{ deitado: true }} />
       <Composition id="GravidezCapa" component={GravidezCapa} durationInFrames={1} fps={30} width={1280} height={720} />
