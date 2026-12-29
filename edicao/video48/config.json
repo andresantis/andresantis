@@ -1,0 +1,137 @@
+{
+ "_nota": "Vídeo 48: paródia de lançamento 'Airplane Mode Club' (dia da viagem para Recife). Lifestyle: estilo C (legenda embaixo, palavra a palavra) com destaque amarelo, como pedido no roteiro. Corta o 'Que ano,' repetido do começo e 'que eu vou lançar algo novo,' repetido.",
+ "cortes": [
+  [
+   0.0,
+   1.3
+  ],
+  [
+   18.75,
+   21.25
+  ]
+ ],
+ "pausa_minima": 0.25,
+ "folga": [
+  0.1,
+  0.06
+ ],
+ "zoom": false,
+ "zooms": [
+  {
+   "de": 11.9,
+   "ate": 12.9,
+   "escala": 1.16,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 23.5,
+   "ate": 25.6,
+   "escala": 1.12,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 31.9,
+   "ate": 34.3,
+   "escala": 1.1,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 40.9,
+   "ate": 44.2,
+   "escala": 1.14,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 47.1,
+   "ate": 50.1,
+   "escala": 1.12,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 55.6,
+   "ate": 58.8,
+   "escala": 1.16,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 64.3,
+   "ate": 67.3,
+   "escala": 1.12,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 74.5,
+   "ate": 77.2,
+   "escala": 1.2,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 83.9,
+   "ate": 87.4,
+   "escala": 1.1,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 87.6,
+   "ate": 89.2,
+   "escala": 1.22,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 91.2,
+   "ate": 95.0,
+   "escala": 1.12,
+   "origem": [
+    540,
+    820
+   ]
+  },
+  {
+   "de": 98.6,
+   "ate": 102.2,
+   "escala": 1.1,
+   "origem": [
+    540,
+    820
+   ]
+  }
+ ],
+ "versoes": {
+  "completa": [
+   [
+    0.0,
+    105.4
+   ]
+  ]
+ }
+}
