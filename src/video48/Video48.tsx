@@ -1,4 +1,5 @@
-import { AbsoluteFill, Audio, Freeze, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Freeze, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { LogoPromptado } from "../LogoPromptado";
 import { FONTE } from "../marca";
 import { Camera, FonteVideo } from "../video1/Camera";
 import { Palavra } from "../video1/tempo";
@@ -62,6 +63,75 @@ const Legenda: React.FC<{ bl: Bloco[]; escondida: boolean }> = ({ bl, escondida 
             transform: ativa ? "scale(1.06)" : undefined, opacity: f >= x.de ? 1 : 0.0 }}>{x.w.replace(/[,]$/, "")}</span>
         );
       })}
+    </div>
+  );
+};
+
+
+// ---------- Imagens de referência (fotos do Unsplash em public/video48, ver CREDITOS.txt) ----------
+// Cartão na parte de cima, com X vermelho no que ele recusa.
+type Foto = { img: string; de: number; ate: number; nao?: boolean };
+const FOTOS: Foto[] = [
+  { img: "aviao", de: 12.9, ate: 14.3 },
+  { img: "reuniao", de: 30.7, ate: 32.2, nao: true },
+  { img: "networking", de: 32.2, ate: 33.5, nao: true },
+  { img: "call", de: 33.5, ate: 35.0, nao: true },
+  { img: "ia", de: 43.7, ate: 46.2 },
+  { img: "promptado", de: 46.2, ate: 47.7 },
+  { img: "futebol", de: 54.8, ate: 56.6 },
+  { img: "audio", de: 57.5, ate: 58.7, nao: true },
+  { img: "cafe", de: 59.6, ate: 61.2, nao: true },
+  { img: "dinheiro", de: 65.0, ate: 67.5 },
+  { img: "praia", de: 79.8, ate: 81.3 },
+  { img: "prainha", de: 88.5, ate: 92.0 },
+];
+
+const BalaoAudio: React.FC = () => (
+  <div style={{ width: "100%", height: "100%", background: "#0B141A", display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 22, background: "#005C4B", borderRadius: 30, padding: "26px 34px", width: 620 }}>
+      <svg width={54} height={54} viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#E9EDEF" /></svg>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flex: 1 }}>
+        {[10, 22, 34, 18, 40, 28, 14, 36, 24, 44, 20, 30, 12, 26, 38, 16, 32, 22, 12, 28].map((h, i) => (
+          <div key={i} style={{ width: 9, height: h, borderRadius: 5, background: "#B6C2C7" }} />
+        ))}
+      </div>
+      <div style={{ fontFamily: FONTE, fontSize: 32, color: "#B6C2C7" }}>0:03</div>
+    </div>
+  </div>
+);
+
+const CartaoPromptado: React.FC = () => (
+  <div style={{ width: "100%", height: "100%", background: "#0C0C0E", display: "flex", alignItems: "center", justifyContent: "center", gap: 24,
+    fontFamily: FONTE, fontSize: 96, fontWeight: 800, letterSpacing: "-0.05em", color: "#fff" }}>
+    <LogoPromptado tamanho={110} cor="#fff" /> Promptado
+  </div>
+);
+
+const Fotos: React.FC = () => {
+  const f = useCurrentFrame();
+  const i = FOTOS.findIndex((x) => f >= s(x.de) && f < s(x.ate));
+  if (i < 0) return null;
+  const x = FOTOS[i];
+  const de = s(x.de), ate = s(x.ate);
+  const p = interpolate(f, [de, de + 6], [0, 1], { ...clamp, easing: (q) => 1 - (1 - q) ** 3 });
+  const sai = interpolate(f, [ate - 4, ate], [1, 0], clamp);
+  const giro = i % 2 ? 3 : -3;
+  const lento = interpolate(f, [de, ate], [1.0, 1.08], clamp);
+  const xis = interpolate(f, [de + 8, de + 14], [0, 1], clamp);
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 210, display: "flex", justifyContent: "center", opacity: sai }}>
+      <div style={{ position: "relative", width: 800, height: 520, borderRadius: 30, overflow: "hidden", border: "10px solid #fff",
+        boxShadow: "0 30px 70px rgba(0,0,0,0.5)", transform: `rotate(${giro * p}deg) scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, p * 2) }}>
+        {x.img === "audio" ? <BalaoAudio /> : x.img === "promptado" ? <CartaoPromptado /> : (
+          <Img src={staticFile(`video48/${x.img}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${lento})` }} />
+        )}
+        {x.nao && xis > 0 ? (
+          <svg width={800} height={520} viewBox="0 0 800 520" style={{ position: "absolute", left: 0, top: 0 }}>
+            <line x1={230} y1={90} x2={230 + 340 * xis} y2={90 + 340 * xis} stroke="#FF2D2D" strokeWidth={38} strokeLinecap="round" />
+            {xis > 0.5 ? <line x1={570} y1={90} x2={570 - 340 * (xis - 0.5) * 2} y2={90 + 340 * (xis - 0.5) * 2} stroke="#FF2D2D" strokeWidth={38} strokeLinecap="round" /> : null}
+          </svg>
+        ) : null}
+      </div>
     </div>
   );
 };
@@ -160,6 +230,7 @@ export const Video48: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
           </AbsoluteFill>
         ) : null}
 
+        <Fotos />
         <Revelacao de={revDe} ate={revAte} />
         <Desligando de={s(86.3)} ate={s(88.3)} />
         <Legenda bl={bl} escondida={(f >= revDe && f < revAte) || f >= fimFala} />
@@ -168,6 +239,7 @@ export const Video48: React.FC<{ modo?: Modo }> = ({ modo = "previa" }) => {
         {modo === "previa" ? (
           <>
             <Sequence from={revDe - 3} durationInFrames={36}><Audio src={staticFile("sons/subida.wav")} volume={0.25} /></Sequence>
+            {FOTOS.map((x) => <Sequence key={x.img} from={s(x.de) - 2} durationInFrames={30}><Audio src={staticFile("sons/subida.wav")} volume={0.12} /></Sequence>)}
             <Sequence from={s(86.3)} durationInFrames={36}><Audio src={staticFile("sons/subida.wav")} volume={0.2} /></Sequence>
             <Sequence from={fimFala - 10} durationInFrames={fim - fimFala + 10}><Audio src={staticFile("sons/musiquinha.wav")} volume={0.4} /></Sequence>
           </>
