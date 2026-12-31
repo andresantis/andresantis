@@ -1,0 +1,168 @@
+{
+ "_nota": "Vídeo 49 (SF Leilões): duplex no Guarujá arrematado na venda direta da Caixa. Estilo Promptado + Ref 8 (tela dividida com as fotos do apartamento e os números em cima). Corta 'que é um triplex' (contradiz o 'duplex' do gancho).",
+ "cortes": [
+  [
+   47.98,
+   48.72
+  ],
+  [
+   10.82,
+   10.82
+  ],
+  [
+   13.1,
+   13.1
+  ],
+  [
+   22.2,
+   22.2
+  ],
+  [
+   25.2,
+   25.2
+  ],
+  [
+   29.08,
+   29.08
+  ],
+  [
+   33.38,
+   33.38
+  ],
+  [
+   37.05,
+   37.05
+  ],
+  [
+   45.15,
+   45.15
+  ],
+  [
+   63.1,
+   63.1
+  ]
+ ],
+ "pausa_minima": 0.25,
+ "folga": [
+  0.1,
+  0.06
+ ],
+ "zoom": false,
+ "zooms": [
+  {
+   "de": 10.82,
+   "ate": 13.1,
+   "escala": 1.15,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 25.2,
+   "ate": 29.08,
+   "escala": 1.1,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 37.05,
+   "ate": 40.8,
+   "escala": 1.1,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 40.8,
+   "ate": 45.15,
+   "escala": 1.18,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 48.72,
+   "ate": 52.5,
+   "escala": 1.1,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 55.2,
+   "ate": 58.6,
+   "escala": 1.15,
+   "origem": [
+    540,
+    800
+   ]
+  },
+  {
+   "de": 58.6,
+   "ate": 63.1,
+   "escala": 1.08,
+   "origem": [
+    540,
+    800
+   ]
+  }
+ ],
+ "divididas": [
+  {
+   "de": 0,
+   "ate": 10.78,
+   "y": 560,
+   "print": "gancho"
+  },
+  {
+   "de": 13.06,
+   "ate": 22.16,
+   "y": 560,
+   "print": "arremate"
+  },
+  {
+   "de": 22.16,
+   "ate": 25.16,
+   "y": 560,
+   "print": "comissao"
+  },
+  {
+   "de": 29.04,
+   "ate": 33.34,
+   "y": 560,
+   "print": "parcela"
+  },
+  {
+   "de": 33.34,
+   "ate": 37.01,
+   "y": 560,
+   "print": "aluguel"
+  },
+  {
+   "de": 45.11,
+   "ate": 48.68,
+   "y": 560,
+   "print": "tour"
+  },
+  {
+   "de": 63.06,
+   "ate": 79.96,
+   "y": 560,
+   "print": "cta"
+  }
+ ],
+ "versoes": {
+  "completa": [
+   [
+    0.0,
+    68.9
+   ]
+  ]
+ }
+}
