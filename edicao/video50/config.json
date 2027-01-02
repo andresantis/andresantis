@@ -1,0 +1,175 @@
+{
+ "_nota": "Vídeo 50 (Promptado): '2027 premia quem a IA cita'. Estilo Promptado + Ref 8, bem interativo: prints de matérias (Canaltech, Forbes Brasil, Central do Varejo) e do site promptado.com na metade de cima; depoimento do Dr. Fernando Versiani (vídeo do site) em tela cheia depois de 'de forma orgânica'. CTA: link aqui embaixo.",
+ "cortes": [
+  [
+   6.3,
+   6.3
+  ],
+  [
+   9.5,
+   9.5
+  ],
+  [
+   14.6,
+   14.6
+  ],
+  [
+   17.7,
+   17.7
+  ],
+  [
+   23.28,
+   23.28
+  ],
+  [
+   26.9,
+   26.9
+  ],
+  [
+   30.7,
+   30.7
+  ],
+  [
+   35.7,
+   35.7
+  ],
+  [
+   38.98,
+   38.98
+  ],
+  [
+   42.3,
+   42.3
+  ],
+  [
+   44.9,
+   44.9
+  ]
+ ],
+ "pausa_minima": 0.3,
+ "folga": [
+  0.1,
+  0.06
+ ],
+ "zoom": false,
+ "zooms": [
+  {
+   "de": 6.3,
+   "ate": 9.5,
+   "escala": 1.12,
+   "origem": [
+    540,
+    760
+   ]
+  },
+  {
+   "de": 14.6,
+   "ate": 17.7,
+   "escala": 1.14,
+   "origem": [
+    540,
+    760
+   ]
+  },
+  {
+   "de": 30.7,
+   "ate": 33.4,
+   "escala": 1.1,
+   "origem": [
+    540,
+    760
+   ]
+  },
+  {
+   "de": 33.4,
+   "ate": 35.7,
+   "escala": 1.16,
+   "origem": [
+    540,
+    760
+   ]
+  }
+ ],
+ "divididas": [
+  {
+   "de": 0,
+   "ate": 6.3,
+   "y": 560,
+   "print": "gancho"
+  },
+  {
+   "de": 17.7,
+   "ate": 23.28,
+   "y": 560,
+   "print": "topo"
+  },
+  {
+   "de": 23.28,
+   "ate": 26.9,
+   "y": 560,
+   "print": "canaltech"
+  },
+  {
+   "de": 26.9,
+   "ate": 30.7,
+   "y": 560,
+   "print": "forbes"
+  },
+  {
+   "de": 35.7,
+   "ate": 38.98,
+   "y": 560,
+   "print": "varejo"
+  },
+  {
+   "de": 38.98,
+   "ate": 42.3,
+   "y": 560,
+   "print": "marcas"
+  },
+  {
+   "de": 42.3,
+   "ate": 44.9,
+   "y": 560,
+   "print": "solucao"
+  },
+  {
+   "de": 44.9,
+   "ate": 47.7,
+   "y": 560,
+   "print": "caso"
+  },
+  {
+   "de": 47.7,
+   "ate": 70,
+   "y": 560,
+   "print": "cta"
+  }
+ ],
+ "insercao": 47.7,
+ "depoimento": {
+  "video": "video50/dep-fernando-1080.mp4",
+  "trechos": [
+   [
+    0.0,
+    5.32
+   ],
+   [
+    21.12,
+    25.06
+   ]
+  ]
+ },
+ "versoes": {
+  "completa": [
+   [
+    0.45,
+    47.7
+   ],
+   [
+    47.7,
+    58.0
+   ]
+  ]
+ }
+}

@@ -70,6 +70,7 @@ import { Capa47 } from "./video47/Capa";
 import { duracaoVideo48, Video48 } from "./video48/Video48";
 import { Capa48 } from "./video48/Capa";
 import { duracaoVideo49, Video49 } from "./video49/Video49";
+import { duracaoVideo50, Video50 } from "./video50/Video50";
 import { duracaoGravidez, Gravidez, GravidezCapa } from "./gravidez/Gravidez";
 import { duracaoVideo32b, Video32b } from "./video32b/Video32b";
 import { duracaoReuniao, Reuniao } from "./reunioes/Reuniao";
@@ -409,6 +410,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Capa48" component={Capa48} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb48" component={Capa48} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
       <Composition id="Video49" component={Video49} durationInFrames={duracaoVideo49} {...FORMATO_VERTICAL} />
+      <Composition id="Video50" component={Video50} durationInFrames={duracaoVideo50("v1")} defaultProps={{ modo: "previa" as const, versao: "v1" as const }} {...FORMATO_VERTICAL} />
+      <Composition id="Video50b" component={Video50} durationInFrames={duracaoVideo50("v2")} defaultProps={{ modo: "previa" as const, versao: "v2" as const }} {...FORMATO_VERTICAL} />
       <Composition id="Gravidez" component={Gravidez} durationInFrames={duracaoGravidez} {...FORMATO_VERTICAL} />
       <Composition id="GravidezYouTube" component={Gravidez} durationInFrames={duracaoGravidez} fps={30} width={1920} height={1080} defaultProps={{ deitado: true }} />
       <Composition id="GravidezCapa" component={GravidezCapa} durationInFrames={1} fps={30} width={1280} height={720} />
