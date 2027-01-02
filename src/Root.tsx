@@ -415,6 +415,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Video50b" component={Video50} durationInFrames={duracaoVideo50("v2")} defaultProps={{ modo: "previa" as const, versao: "v2" as const }} {...FORMATO_VERTICAL} />
       <Composition id="Capa50" component={Capa50} durationInFrames={1} defaultProps={{ thumb: false }} {...FORMATO_VERTICAL} />
       <Composition id="Thumb50" component={Capa50} durationInFrames={1} defaultProps={{ thumb: true }} {...FORMATO_VERTICAL} height={1350} />
+      <Composition id="Capa50B" component={Capa50} durationInFrames={1} defaultProps={{ thumb: false, fundo: "ilustracao" as const }} {...FORMATO_VERTICAL} />
+      <Composition id="Thumb50B" component={Capa50} durationInFrames={1} defaultProps={{ thumb: true, fundo: "ilustracao" as const }} {...FORMATO_VERTICAL} height={1350} />
       <Composition id="Gravidez" component={Gravidez} durationInFrames={duracaoGravidez} {...FORMATO_VERTICAL} />
       <Composition id="GravidezYouTube" component={Gravidez} durationInFrames={duracaoGravidez} fps={30} width={1920} height={1080} defaultProps={{ deitado: true }} />
       <Composition id="GravidezCapa" component={GravidezCapa} durationInFrames={1} fps={30} width={1280} height={720} />
